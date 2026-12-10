@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 <style>
 :root {
   --primary:#1c2b4a; --primary-d:#111d33; --primary-l:#2d4270;
@@ -142,6 +142,8 @@ body.dark .footer-copy,.dark .footer-made-in,.dark .footer-legal a{color:rgba(25
 .mob-overlay.open{opacity:1;pointer-events:all}
 .mob-panel{position:fixed;top:0;right:0;bottom:0;width:min(320px,88vw);background:var(--white);z-index:810;transform:translateX(100%);transition:transform .3s var(--ease);overflow-y:auto;padding:20px}
 .mob-panel.open{transform:none}
+/* Off-screen AOS slide-ins must not create sideways scroll on phones (clip keeps sticky nav working) */
+html,body{overflow-x:clip}
 .mob-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--mist)}
 .mob-logo{font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--ink)}
 .mob-logo em{font-style:normal;color:var(--accent)}
@@ -460,20 +462,16 @@ footer{background:#050c1e;color:rgba(255,255,255,.55);font-size:.84rem}
     <p data-aos="fade-up" data-aos-delay="80">We're on a mission to help businesses launch amazing digital products — fast, scalable, and built to last. Based in Nairobi, working globally.</p>
     <div class="hero-stats" data-aos="fade-up" data-aos-delay="120">
       <div class="h-stat">
-        <div class="h-stat-val"><span class="accent">500+</span></div>
-        <div class="h-stat-lbl">Projects Delivered</div>
+        <div class="h-stat-val"><span class="accent">2024</span></div>
+        <div class="h-stat-lbl">Founded in Nairobi</div>
       </div>
       <div class="h-stat">
-        <div class="h-stat-val" style="color:#fff">98%</div>
-        <div class="h-stat-lbl">Client Satisfaction</div>
+        <div class="h-stat-val" style="color:#fff">Digital</div>
+        <div class="h-stat-lbl">Products & services</div>
       </div>
       <div class="h-stat">
-        <div class="h-stat-val"><span class="blue">50+</span></div>
-        <div class="h-stat-lbl">Expert Developers</div>
-      </div>
-      <div class="h-stat">
-        <div class="h-stat-val" style="color:#fff">20+</div>
-        <div class="h-stat-lbl">Countries Served</div>
+        <div class="h-stat-val"><span class="blue">Learning</span></div>
+        <div class="h-stat-lbl">NeurowexTech Academy</div>
       </div>
     </div>
   </div>
@@ -519,30 +517,6 @@ footer{background:#050c1e;color:rgba(255,255,255,.55);font-size:.84rem}
   </div>
 </section>
 
-<!-- STATS -->
-<section style="padding:60px 0;background:var(--surface)" aria-label="Company statistics">
-  <div class="container">
-    <div class="stats-grid">
-      <div class="stat-card" data-aos="zoom-in" data-aos-delay="60">
-        <div class="stat-num" style="background:var(--g-accent);-webkit-background-clip:text;background-clip:text;color:transparent">500+</div>
-        <div class="stat-lbl">Projects Delivered</div>
-      </div>
-      <div class="stat-card" data-aos="zoom-in" data-aos-delay="120">
-        <div class="stat-num" style="background:var(--g-blue);-webkit-background-clip:text;background-clip:text;color:transparent">98%</div>
-        <div class="stat-lbl">Client Satisfaction</div>
-      </div>
-      <div class="stat-card" data-aos="zoom-in" data-aos-delay="180">
-        <div class="stat-num" style="background:linear-gradient(135deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent">50+</div>
-        <div class="stat-lbl">Expert Developers</div>
-      </div>
-      <div class="stat-card" data-aos="zoom-in" data-aos-delay="240">
-        <div class="stat-num" style="background:linear-gradient(135deg,var(--gold),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent">20+</div>
-        <div class="stat-lbl">Countries Served</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CORE VALUES -->
 <section class="section-py" aria-label="Core values">
   <div class="container">
@@ -581,35 +555,35 @@ footer{background:#050c1e;color:rgba(255,255,255,.55);font-size:.84rem}
     <div class="team-grid">
       <div class="team-card" data-aos="zoom-in" data-aos-delay="60">
         <div class="team-avatar">
-          <img src="/images/johnstone_j.jpg" alt="Johnstone J." loading="lazy" onerror="this.src='https://placehold.co/90x90/2563eb/white?text=JJ'">
+          <img src="/images/johnstone_j.jpg" alt="Johnstone J." loading="lazy" onerror="this.onerror=null;this.src='/images/logo.png'">
         </div>
         <div class="team-role">Founder & CTO</div>
         <h4>Johnstone J.</h4>
-        <p>10+ years building products at scale. Former Google engineer passionate about technology and Africa's digital future.</p>
+        <p>Leads product planning and engineering, with a focus on building practical digital products for businesses.</p>
       </div>
       <div class="team-card" data-aos="zoom-in" data-aos-delay="120">
         <div class="team-avatar">
-          <img src="/images/sarah_c.jpg" alt="Sarah C." loading="lazy" onerror="this.src='https://placehold.co/90x90/e05c2a/white?text=SC'">
+          <img src="/images/sarah_c.jpg" alt="Sarah C." loading="lazy" onerror="this.onerror=null;this.src='/images/logo.png'">
         </div>
         <div class="team-role">Head of Design</div>
         <h4>Sarah C.</h4>
-        <p>Award-winning UI/UX designer obsessed with creating intuitive, beautiful experiences that users actually love.</p>
+        <p>Leads product design, focusing on clear interfaces and useful digital experiences.</p>
       </div>
       <div class="team-card" data-aos="zoom-in" data-aos-delay="180">
         <div class="team-avatar">
-          <img src="/images/david_o.jpg" alt="David O." loading="lazy" onerror="this.src='https://placehold.co/90x90/059669/white?text=DO'">
+          <img src="/images/david_o.jpg" alt="David O." loading="lazy" onerror="this.onerror=null;this.src='/images/logo.png'">
         </div>
         <div class="team-role">Lead AI Engineer</div>
         <h4>David O.</h4>
-        <p>ML specialist and published researcher in NLP and computer vision. Bridging research and real-world product impact.</p>
+        <p>Leads AI and machine learning work, connecting emerging tools with real business needs.</p>
       </div>
       <div class="team-card" data-aos="zoom-in" data-aos-delay="240">
         <div class="team-avatar">
-          <img src="/images/sriya_s.jpg" alt="Priya S." loading="lazy" onerror="this.src='https://placehold.co/90x90/8b5cf6/white?text=PS'">
+          <img src="/images/sriya_s.jpg" alt="Priya S." loading="lazy" onerror="this.onerror=null;this.src='/images/logo.png'">
         </div>
         <div class="team-role">Project Manager</div>
         <h4>Priya S.</h4>
-        <p>PMP certified, ensuring every project ships on time and on budget — no surprises, no excuses.</p>
+        <p>Coordinates project communication, priorities, and delivery planning.</p>
       </div>
     </div>
   </div>
@@ -666,11 +640,6 @@ footer{background:#050c1e;color:rgba(255,255,255,.55);font-size:.84rem}
             <a href="https://www.instagram.com/neorowex_tech_solutions" target="_blank" rel="noopener noreferrer" class="fsoc ig" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
             <a href="https://youtube.com/@neurowextech?si=CSiI92E2peTQmngO" target="_blank" rel="noopener noreferrer" class="fsoc yt" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
             <a href="https://wa.me/254769329340" target="_blank" rel="noopener noreferrer" class="fsoc wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <span style="background:rgba(5,150,105,.1);color:#34d399;border:1px solid rgba(5,150,105,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700">✓ NDA Protected</span>
-            <span style="background:rgba(37,99,235,.1);color:rgba(147,197,253,.9);border:1px solid rgba(37,99,235,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700">⭐ 4.9/5 Rating</span>
-            <span style="background:rgba(224,92,42,.1);color:rgba(251,146,60,.9);border:1px solid rgba(224,92,42,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700">🚀 6-Week MVPs</span>
           </div>
         </div>
         <div>
@@ -750,9 +719,9 @@ footer{background:#050c1e;color:rgba(255,255,255,.55);font-size:.84rem}
   <button id="cookie-accept">Got it</button>
 </div>
 
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 <script>
-AOS.init({duration:720,once:true,offset:50,easing:'ease-out-cubic'});
+window.AOS&&AOS.init({duration:720,once:true,offset:50,easing:'ease-out-cubic'});
 
 /* CURSOR */
 (function(){var dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');if(!dot||!ring)return;var mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;document.addEventListener('mouseleave',function(){document.body.classList.add('cursor-hidden');});document.addEventListener('mouseenter',function(){document.body.classList.remove('cursor-hidden');});document.addEventListener('mousedown',function(){document.body.classList.add('cursor-click');});document.addEventListener('mouseup',function(){document.body.classList.remove('cursor-click');});window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';},{passive:true});(function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();document.querySelectorAll('a,button,[role="button"]').forEach(function(el){el.addEventListener('mouseenter',function(){document.body.classList.add('cursor-hover');});el.addEventListener('mouseleave',function(){document.body.classList.remove('cursor-hover');});});})();

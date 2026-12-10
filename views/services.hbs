@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1c2b4a">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -276,6 +276,10 @@ body.dark .trust-item{color:rgba(255,255,255,.55)}
 .svc-card.c-indigo::before{background:linear-gradient(90deg,#4f46e5,#818cf8)}
 .svc-card.c-pink::before{background:linear-gradient(90deg,#db2777,#f472b6)}
 
+.svc-media{position:relative;height:172px;overflow:hidden;background:var(--mist)}
+.svc-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.svc-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,0) 45%,rgba(15,23,42,.35) 100%)}
+.svc-card:hover .svc-media img{transform:scale(1.06)}
 .svc-card-top{padding:28px 26px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .svc-icon-outer{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;border:1px solid transparent;transition:var(--t)}
 .svc-card:hover .svc-icon-outer{transform:scale(1.08) rotate(-4deg)}
@@ -594,10 +598,10 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
         <a href="https://wa.me/254769329340?text=Hello%20NeurowexTech!%20I%20need%20to%20discuss%20a%20service." target="_blank" rel="noopener noreferrer" class="btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
       </div>
       <div class="svc-hero-stats">
-        <div class="svc-stat-item"><div class="svc-stat-num">500<span class="accent">+</span></div><div class="svc-stat-label">Projects Delivered</div></div>
+        <div class="svc-stat-item"><div class="svc-stat-num">Nairobi</div><div class="svc-stat-label">Based in Kenya</div></div>
         <div class="svc-stat-item"><div class="svc-stat-num">10</div><div class="svc-stat-label">Core Services</div></div>
-        <div class="svc-stat-item"><div class="svc-stat-num">4.9<span class="accent">★</span></div><div class="svc-stat-label">Client Rating</div></div>
-        <div class="svc-stat-item"><div class="svc-stat-num">20<span class="accent">+</span></div><div class="svc-stat-label">Countries Served</div></div>
+        <div class="svc-stat-item"><div class="svc-stat-num">M-Pesa</div><div class="svc-stat-label">Payment integration</div></div>
+        <div class="svc-stat-item"><div class="svc-stat-num">2024</div><div class="svc-stat-label">Founded in Nairobi</div></div>
       </div>
     </div>
   </div>
@@ -607,11 +611,10 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
 <div class="trust-strip">
   <div class="container">
     <div class="trust-inner">
-      <div class="trust-item"><i class="fas fa-check-circle" style="color:#059669"></i> NDA Protected</div>
-      <div class="trust-item"><i class="fas fa-star" style="color:#d97706"></i> 4.9/5 Rating</div>
-      <div class="trust-item"><i class="fas fa-rocket" style="color:#2563eb"></i> 6-Week MVP Delivery</div>
+      <div class="trust-item"><i class="fas fa-check-circle" style="color:#059669"></i> NDA by request</div>
+      <div class="trust-item"><i class="fas fa-laptop-code" style="color:#2563eb"></i> Web and mobile development</div>
       <div class="trust-item"><i class="fas fa-mobile-alt" style="color:#0d9488"></i> M-Pesa Integration</div>
-      <div class="trust-item"><i class="fas fa-headset" style="color:#e05c2a"></i> 24/7 Support</div>
+      <div class="trust-item"><i class="fas fa-headset" style="color:#e05c2a"></i> Support planned for your project</div>
       <div class="trust-item"><i class="fas fa-globe-africa" style="color:#7c3aed"></i> Pan-Africa Experience</div>
     </div>
   </div>
@@ -630,6 +633,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
 
       <!-- 1. Web & App Development -->
       <a href="/web_dev" class="svc-card c-blue" data-aos="fade-up" data-aos-delay="0">
+        <div class="svc-media"><img src="/images/web-development.jpg" alt="Developer building a web application" loading="lazy" decoding="async" width="640" height="360"></div>
         <div class="svc-card-top">
           <div class="svc-icon-outer"><i class="fas fa-laptop-code"></i></div>
           <span class="svc-number">01</span>
@@ -649,6 +653,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
 
       <!-- 2. Graphic Design -->
       <a href="/graphic_design" class="svc-card c-purple" data-aos="fade-up" data-aos-delay="40">
+        <div class="svc-media"><img src="/images/graphic-design.jpg" alt="Designer working on brand graphics" loading="lazy" decoding="async" width="640" height="360"></div>
         <div class="svc-card-top">
           <div class="svc-icon-outer"><i class="fas fa-palette"></i></div>
           <span class="svc-number">02</span>
@@ -667,6 +672,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
 
       <!-- 3. Digital Skills Training -->
       <a href="/learn" class="svc-card c-teal" data-aos="fade-up" data-aos-delay="80">
+        <div class="svc-media"><img src="/images/digital-skills.jpg" alt="Learners in a digital skills class" loading="lazy" decoding="async" width="640" height="360"></div>
         <div class="svc-card-top">
           <div class="svc-icon-outer"><i class="fas fa-graduation-cap"></i></div>
           <span class="svc-number">03</span>
@@ -685,6 +691,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
 
       <!-- 4. SEO & Marketing -->
       <a href="/seo" class="svc-card c-emerald" data-aos="fade-up" data-aos-delay="0">
+        <div class="svc-media"><img src="/images/seo-marketing.jpg" alt="SEO and digital marketing analytics" loading="lazy" decoding="async" width="640" height="360"></div>
         <div class="svc-card-top">
           <div class="svc-icon-outer"><i class="fas fa-search"></i></div>
           <span class="svc-number">04</span>
@@ -703,6 +710,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
 
       <!-- 5. AI Solutions -->
       <a href="/ai-solutions" class="svc-card c-indigo" data-aos="fade-up" data-aos-delay="40">
+        <div class="svc-media"><img src="/images/ai_integration.jpg" alt="AI solutions in a modern workspace" loading="lazy" decoding="async" width="640" height="360"></div>
         <div class="svc-card-top">
           <div class="svc-icon-outer"><i class="fas fa-robot"></i></div>
           <span class="svc-number">05</span>
@@ -721,6 +729,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
 
       <!-- 6. Cybersecurity -->
       <a href="/cybersecurity" class="svc-card c-rose" data-aos="fade-up" data-aos-delay="80">
+        <div class="svc-media"><img src="/images/cybersecurity.jpg" alt="Cybersecurity monitoring screens" loading="lazy" decoding="async" width="640" height="360"></div>
         <div class="svc-card-top">
           <div class="svc-icon-outer"><i class="fas fa-shield-alt"></i></div>
           <span class="svc-number">06</span>
@@ -739,6 +748,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
 
       <!-- 7. UI/UX Design -->
       <a href="/uiux" class="svc-card c-cyan" data-aos="fade-up" data-aos-delay="0">
+        <div class="svc-media"><img src="/images/uiux-design.jpg" alt="UI/UX wireframes and sketches" loading="lazy" decoding="async" width="640" height="360"></div>
         <div class="svc-card-top">
           <div class="svc-icon-outer"><i class="fas fa-pencil-ruler"></i></div>
           <span class="svc-number">07</span>
@@ -757,6 +767,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
 
       <!-- 8. E-Commerce -->
       <a href="/ecommerce" class="svc-card c-orange" data-aos="fade-up" data-aos-delay="40">
+        <div class="svc-media"><img src="/images/ecommerce.jpg" alt="Online shopping storefront" loading="lazy" decoding="async" width="640" height="360"></div>
         <div class="svc-card-top">
           <div class="svc-icon-outer"><i class="fas fa-shopping-cart"></i></div>
           <span class="svc-number">08</span>
@@ -775,6 +786,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
 
       <!-- 9. Data Analytics -->
       <a href="/analytics" class="svc-card c-amber" data-aos="fade-up" data-aos-delay="80">
+        <div class="svc-media"><img src="/images/dashboard_analytics.jpg" alt="Data analytics dashboard" loading="lazy" decoding="async" width="640" height="360"></div>
         <div class="svc-card-top">
           <div class="svc-icon-outer"><i class="fas fa-chart-bar"></i></div>
           <span class="svc-number">09</span>
@@ -793,6 +805,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
 
       <!-- 10. Social Media -->
       <a href="/social-media" class="svc-card c-pink" data-aos="fade-up" data-aos-delay="0">
+        <div class="svc-media"><img src="/images/social-media.jpg" alt="Social media apps on a phone" loading="lazy" decoding="async" width="640" height="360"></div>
         <div class="svc-card-top">
           <div class="svc-icon-outer"><i class="fas fa-share-alt"></i></div>
           <span class="svc-number">10</span>
@@ -894,9 +907,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
             <a href="https://wa.me/254769329340" target="_blank" rel="noopener noreferrer" class="fsoc wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span style="background:rgba(5,150,105,.1);color:#34d399;border:1px solid rgba(5,150,105,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700;">✓ NDA Protected</span>
-            <span style="background:rgba(37,99,235,.1);color:rgba(147,197,253,.9);border:1px solid rgba(37,99,235,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700;">⭐ 4.9/5 Rating</span>
-            <span style="background:rgba(224,92,42,.1);color:rgba(251,146,60,.9);border:1px solid rgba(224,92,42,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700;">🚀 6-Week MVPs</span>
+            <span style="background:rgba(5,150,105,.1);color:#34d399;border:1px solid rgba(5,150,105,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700;">✓ NDA by request</span>
           </div>
         </div>
         <div>
@@ -948,9 +959,9 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
   </div>
 </footer>
 
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 <script>
-AOS.init({duration:780,once:true,offset:55,easing:'ease-out-cubic'});
+window.AOS&&AOS.init({duration:780,once:true,offset:55,easing:'ease-out-cubic'});
 
 /* SCROLL / NAV */
 var navbar=document.getElementById('mainNav'),backToTop=document.getElementById('back-to-top'),scrollPrg=document.getElementById('scroll-progress');

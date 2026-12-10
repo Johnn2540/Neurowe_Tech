@@ -24,6 +24,17 @@ const PROJECT_META = {
     'dashboardui':  { image_url: '/images/dashboard ui.jpg' },
 };
 
+// The DB holds a few duplicate showcase rows (e.g. ShopEase twice) — show each project once.
+function uniqueByName(rows) {
+    const seen = new Set();
+    return rows.filter(p => {
+        const key = (p.name || '').toLowerCase().trim();
+        if (!key || seen.has(key)) return !key;
+        seen.add(key);
+        return true;
+    });
+}
+
 function enrichProject(p) {
     const meta = PROJECT_META[(p.name || '').toLowerCase().trim()] || {};
     return {
@@ -39,7 +50,7 @@ function enrichProject(p) {
 router.get('/', async (req, res) => {
     try {
         const [featuredR, blogsR, coursesR] = await Promise.all([
-            db.query('SELECT * FROM projects ORDER BY featured DESC, created_at DESC LIMIT 4')
+            db.query('SELECT * FROM projects ORDER BY featured DESC, created_at DESC LIMIT 8')
               .catch(() => ({ rows: [] })),
             db.query("SELECT id,title,slug,category,excerpt,image_url,created_at FROM blog_posts WHERE published=true ORDER BY created_at DESC LIMIT 3")
               .catch(() => ({ rows: [] })),
@@ -59,13 +70,16 @@ router.get('/', async (req, res) => {
                   }) : '',
         }));
         const courseCount = parseInt(coursesR.rows[0]?.total_count || 0, 10);
-        const featuredProjects = featuredR.rows.map(enrichProject);
+        const featuredProjects = uniqueByName(featuredR.rows).slice(0, 4).map(enrichProject);
         return res.render('home', {
             title:            'NeurowexTech – Web & Mobile Apps That Actually Ship',
             description:      'Custom web and mobile app development for startups and businesses.',
             featuredProjects,
             recentBlogs:      blogs,
-            featuredCourses:  coursesR.rows,
+            featuredCourses:  coursesR.rows.map(course => ({
+                ...course,
+                title: (course.title || '').replace(/Master thr Logic/gi, 'Master the Logic'),
+            })),
             courseCount,
         });
     } catch (err) {
@@ -96,7 +110,19 @@ router.get('/cookie-policy',     (req, res) => res.render('cookie-policy',     {
 router.get('/become-instructor', (req, res) => res.render('become_instructor', { title: 'Become an Instructor – NeurowexTech Academy' }));
 router.get('/kids-coding',       (req, res) => res.render('kids-coding',       { title: 'Kids & Teen Coding Academy – NeurowexTech' }));
 router.get('/learn/fullstack',   (req, res) => res.render('fullstack',         { title: 'Full Stack Software Engineering – NeurowexTech Academy' }));
-router.get('/learn/graphic-design',(req, res)=> res.render('graphic-design',   { title: 'Professional Graphic Design – NeurowexTech Academy' }));
+// No standalone graphic-design course page exists — the course lives in the catalogue.
+router.get('/learn/graphic-design',(req, res)=> res.redirect(302, '/learn#courses'));
+
+// Legacy /services/<slug> URLs (old service router, never mounted) → the live service pages.
+const LEGACY_SERVICE_PATHS = {
+    'web-development': '/web_dev',   'graphic-design': '/graphic_design', 'seo': '/seo',
+    'ai-solutions': '/ai-solutions', 'cybersecurity': '/cybersecurity',   'ui-ux': '/uiux',
+    'ecommerce': '/ecommerce',       'analytics': '/analytics',           'social-media': '/social-media',
+};
+router.get('/services/:slug', (req, res, next) => {
+    const dest = LEGACY_SERVICE_PATHS[req.params.slug];
+    return dest ? res.redirect(301, dest) : next();
+});
 router.get('/learn/ai',          (req, res) => res.render('ai-course',         { title: 'Artificial Intelligence (AI) – NeurowexTech Academy' }));
 
 // ─── Contact ──────────────────────────────────────────────────────────────────
@@ -200,6 +226,10 @@ const STATIC_PAGES = [
     { loc: '/learn/fullstack',  changefreq: 'monthly', priority: '0.7' },
     { loc: '/learn/ai',         changefreq: 'monthly', priority: '0.7' },
     { loc: '/portfolio',        changefreq: 'monthly', priority: '0.7' },
+    { loc: '/kids-academy',     changefreq: 'monthly', priority: '0.7' },
+    { loc: '/privacy-policy',   changefreq: 'yearly',  priority: '0.3' },
+    { loc: '/terms-of-service', changefreq: 'yearly',  priority: '0.3' },
+    { loc: '/cookie-policy',    changefreq: 'yearly',  priority: '0.3' },
 ];
 
 router.get('/sitemap.xml', async (req, res) => {

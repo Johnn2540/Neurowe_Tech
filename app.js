@@ -14,6 +14,7 @@ const { runStartupMigrations } = require('./config/database');
 const sessionMiddleware        = require('./config/session');
 const { setupHandlebars }      = require('./config/handlebars');
 const templateLocals           = require('./middleware/templateLocals');
+const { cardImageMiddleware }  = require('./config/cardImages');
 const {
     apiJsonHeader,
     apiJsonSyntaxError,
@@ -86,12 +87,37 @@ const PWA_HEAD = [
     '<link rel="apple-touch-icon" href="/images/logo.png">',
 ].join('\n    ');
 
+// Site-wide typography (Roboto). Appended last in <head> so it overrides each view's own fonts.
+const TYPE_HEAD = [
+    '<link rel="preconnect" href="https://fonts.googleapis.com">',
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400;1,500&display=swap">',
+    '<link rel="stylesheet" id="nw-typography" href="/css/typography.css?v=2">',
+].join('\n    ');
+
+// Image safety net: any <img> without its own onerror handler that fails to load
+// is swapped for its data-fallback (or a local placeholder) instead of showing a
+// broken-image icon. Runs in the capture phase so it sees every image error.
+const IMG_GUARD = '<script id="nw-img-guard">window.addEventListener("error",function(e){var t=e.target;'
+    + 'if(!t||t.tagName!=="IMG"||t.hasAttribute("onerror")||t.dataset.nwFb)return;t.dataset.nwFb="1";'
+    + 't.src=t.getAttribute("data-fallback")||"/images/course-placeholder.jpg";},true);</script>';
+
 app.use((req, res, next) => {
     const _send = res.send.bind(res);
     res.send = function (body) {
         const ct = res.getHeader('Content-Type') || '';
-        if (typeof body === 'string' && ct.includes('html') && !body.includes('rel="manifest"') && body.includes('</head>')) {
-            body = body.replace('</head>', `    ${PWA_HEAD}\n</head>`);
+        // res.render() calls send() before Express sets Content-Type, so an unset type counts as HTML.
+        // Some views omit </head> and <body> (browsers infer them). Then inject right after
+        // the opening <head> tag instead — typography.css uses !important, so order doesn't matter.
+        if (typeof body === 'string' && (!ct || String(ct).includes('html'))) {
+            let inject = '';
+            if (!body.includes('rel="manifest"')) inject += `    ${PWA_HEAD}\n`;
+            if (!body.includes('nw-img-guard'))   inject += `    ${IMG_GUARD}\n`;
+            if (!body.includes('nw-typography'))  inject += `    ${TYPE_HEAD}\n`;
+            if (inject) {
+                if (body.includes('</head>')) body = body.replace('</head>', `${inject}</head>`);
+                else body = body.replace(/<head(\s[^>]*)?>/i, m => `${m}\n${inject}`);
+            }
         }
         return _send(body);
     };
@@ -239,6 +265,9 @@ setupHandlebars(app);
 
 // ── Template locals — injected into every render ──────────────────────────────
 app.use(templateLocals);
+
+// ── Card images — fills a relevant photo into any course/blog/project without one
+app.use(cardImageMiddleware);
 
 // ── API JSON header (runs before routes so API errors are always JSON) ─────────
 app.use(apiJsonHeader);

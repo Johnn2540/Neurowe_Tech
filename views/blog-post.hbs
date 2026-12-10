@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 <style>
 
 :root {
@@ -1485,9 +1485,7 @@ body.dark .nl-mini-input { background: rgba(255,255,255,.05); border-color: rgba
             <a href="https://wa.me/254769329340" target="_blank" rel="noopener noreferrer" class="fsoc wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
           </div>
           <div style="display:flex;gap:7px;flex-wrap:wrap;">
-            <span style="background:rgba(13,191,126,.1);color:#0dbf7e;border:1px solid rgba(13,191,126,.2);border-radius:6px;padding:4px 10px;font-size:.68rem;font-weight:700;">✓ NDA Protected</span>
-            <span style="background:rgba(26,86,232,.1);color:#7eaaff;border:1px solid rgba(26,86,232,.2);border-radius:6px;padding:4px 10px;font-size:.68rem;font-weight:700;">⭐ 4.9/5 Rating</span>
-            <span style="background:rgba(240,112,32,.1);color:#f5a060;border:1px solid rgba(240,112,32,.2);border-radius:6px;padding:4px 10px;font-size:.68rem;font-weight:700;">🚀 6-Week MVPs</span>
+            <span style="background:rgba(13,191,126,.1);color:#0dbf7e;border:1px solid rgba(13,191,126,.2);border-radius:6px;padding:4px 10px;font-size:.68rem;font-weight:700;">✓ NDA by request</span>
           </div>
         </div>
 
@@ -1570,9 +1568,9 @@ body.dark .nl-mini-input { background: rgba(255,255,255,.05); border-color: rgba
   </div>
 </footer>
 
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 <script>
-AOS.init({duration:800, once:true, offset:60, easing:'ease-out-cubic'});
+window.AOS&&AOS.init({duration:800, once:true, offset:60, easing:'ease-out-cubic'});
 
 // ── READING PROGRESS ──────────────────────────────────────────
 const readingPrg = document.getElementById('reading-progress');

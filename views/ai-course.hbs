@@ -386,6 +386,9 @@ body.dark .project-card{background:var(--ink-2);border-color:rgba(255,255,255,.0
 .project-card:hover{transform:translateY(-6px);box-shadow:var(--sh-lg)}
 .proj-thumb{height:150px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:2.8rem}
 .proj-thumb::before{content:'';position:absolute;inset:0}
+.proj-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.project-card:hover .proj-thumb img{transform:scale(1.05)}
+.proj-emoji{position:absolute;right:12px;bottom:10px;z-index:2;font-size:1.4rem;width:44px;height:44px;border-radius:12px;background:rgba(2,15,15,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
 .pt-1::before{background:linear-gradient(135deg,#020f0f,#04302a)}
 .pt-2::before{background:linear-gradient(135deg,#0a0414,#1e0840)}
 .pt-3::before{background:linear-gradient(135deg,#030a14,#0a2244)}
@@ -794,10 +797,8 @@ footer{background:#020a08;color:rgba(255,255,255,.48);font-size:.82rem;border-to
         </div>
 
         <div class="hero-meta">
-          <div class="hm-item"><i class="fas fa-clock"></i><span><strong>14 weeks</strong> · Self-paced</span></div>
-          <div class="hm-item"><i class="fas fa-layer-group"></i><span><strong>5 modules</strong> · 70+ lessons</span></div>
-          <div class="hm-item"><i class="fas fa-star" style="color:var(--yellow)"></i><span><strong>4.9</strong> / 5 rating</span></div>
-          <div class="hm-item"><i class="fas fa-users"></i><span><strong>180+</strong> enrolled</span></div>
+          <div class="hm-item"><i class="fas fa-clock"></i><span>Self-paced learning</span></div>
+          <div class="hm-item"><i class="fas fa-layer-group"></i><span>Structured curriculum</span></div>
           <div class="hm-item"><i class="fas fa-certificate"></i><span>Certificate included</span></div>
         </div>
       </div>
@@ -1127,7 +1128,7 @@ footer{background:#020a08;color:rgba(255,255,255,.48);font-size:.82rem;border-to
     <div class="projects-grid">
 
       <div class="project-card">
-        <div class="proj-thumb pt-1">🔍<div style="position:absolute;inset:0;z-index:1;pointer-events:none"></div></div>
+        <div class="proj-thumb pt-1"><img src="/images/ai-solutions.jpg" alt="AI research assistant project" loading="lazy" decoding="async"><span class="proj-emoji" aria-hidden="true">🔍</span><div style="position:absolute;inset:0;z-index:1;pointer-events:none"></div></div>
         <span class="proj-num">Project 01</span>
         <div class="proj-tags">
           <span class="proj-tag">LangChain</span>
@@ -1141,7 +1142,7 @@ footer{background:#020a08;color:rgba(255,255,255,.48);font-size:.82rem;border-to
       </div>
 
       <div class="project-card">
-        <div class="proj-thumb pt-2">📚<div style="position:absolute;inset:0;z-index:1;pointer-events:none"></div></div>
+        <div class="proj-thumb pt-2"><img src="/images/docuai.png" alt="AI document Q&amp;A project" loading="lazy" decoding="async"><span class="proj-emoji" aria-hidden="true">📚</span><div style="position:absolute;inset:0;z-index:1;pointer-events:none"></div></div>
         <span class="proj-num">Project 02</span>
         <div class="proj-tags">
           <span class="proj-tag">RAG</span>
@@ -1155,7 +1156,7 @@ footer{background:#020a08;color:rgba(255,255,255,.48);font-size:.82rem;border-to
       </div>
 
       <div class="project-card">
-        <div class="proj-thumb pt-3">⚙️<div style="position:absolute;inset:0;z-index:1;pointer-events:none"></div></div>
+        <div class="proj-thumb pt-3"><img src="/images/ai_integration.jpg" alt="Multi-agent automation project" loading="lazy" decoding="async"><span class="proj-emoji" aria-hidden="true">⚙️</span><div style="position:absolute;inset:0;z-index:1;pointer-events:none"></div></div>
         <span class="proj-num">Project 03</span>
         <div class="proj-tags">
           <span class="proj-tag">CrewAI</span>
@@ -1248,8 +1249,7 @@ footer{background:#020a08;color:rgba(255,255,255,.48);font-size:.82rem;border-to
         <div class="instr-role">Lead Instructor · AI Engineer · NeurowexTech</div>
         <p class="instr-bio">Stephen has been building with AI since the early days of the OpenAI API — creating autonomous agents, RAG systems, and AI-powered tools for clients across East Africa. He's obsessed with one question: how do you make AI actually useful in production? Everything he teaches, he's already shipped.</p>
         <div class="instr-stats">
-          <div class="is-stat"><i class="fas fa-users"></i><span><strong>500+</strong> students taught</span></div>
-          <div class="is-stat"><i class="fas fa-star" style="color:var(--yellow)"></i><span><strong>4.9</strong> avg rating</span></div>
+          <div class="is-stat"><i class="fas fa-laptop-code"></i><span>Project-based practice</span></div>
           <div class="is-stat"><i class="fas fa-robot"></i><span><strong>12+</strong> AI products built</span></div>
           <div class="is-stat"><i class="fas fa-map-marker-alt"></i><span>Nairobi, Kenya</span></div>
         </div>
@@ -1338,7 +1338,7 @@ footer{background:#020a08;color:rgba(255,255,255,.48);font-size:.82rem;border-to
           <div class="pf dim"><i class="fas fa-times-circle no"></i> 1-on-1 mentor sessions</div>
           <div class="pf dim"><i class="fas fa-times-circle no"></i> Code review sessions</div>
         </div>
-        <a href="https://wa.me/254769329340?text=I'd%20like%20to%20enrol%20in%20the%20AI%20Self-Paced%20plan%20(Ksh%2015,000)" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;justify-content:center">Enrol Self-Paced <i class="fas fa-arrow-right"></i></a>
+        <a href="https://wa.me/254769329340?text=I'd%20like%20to%20enrol%20in%20the%20AI%20Self-Paced%20plan%20(Ksh%2015,000)" target="_blank" rel="noopener" data-enquire="course" data-item="Agentic AI programme — Self-Paced" data-price="Ksh 15,000" class="btn btn-outline" style="width:100%;justify-content:center">Enrol Self-Paced <i class="fas fa-arrow-right"></i></a>
       </div>
 
       <!-- Mentored -->
@@ -1359,7 +1359,7 @@ footer{background:#020a08;color:rgba(255,255,255,.48);font-size:.82rem;border-to
           <div class="pf"><i class="fas fa-check-circle ok"></i> Private cohort group</div>
           <div class="pf"><i class="fas fa-check-circle ok"></i> Job &amp; client referral network</div>
         </div>
-        <a href="https://wa.me/254769329340?text=I'd%20like%20to%20enrol%20in%20the%20AI%20Mentored%20plan%20(Ksh%2027,500)" target="_blank" rel="noopener" class="btn btn-teal" style="width:100%;justify-content:center">Enrol Mentored <i class="fas fa-arrow-right"></i></a>
+        <a href="https://wa.me/254769329340?text=I'd%20like%20to%20enrol%20in%20the%20AI%20Mentored%20plan%20(Ksh%2027,500)" target="_blank" rel="noopener" data-enquire="course" data-item="Agentic AI programme — Mentored" data-price="Ksh 27,500" class="btn btn-teal" style="width:100%;justify-content:center">Enrol Mentored <i class="fas fa-arrow-right"></i></a>
       </div>
 
     </div>
@@ -1423,7 +1423,7 @@ footer{background:#020a08;color:rgba(255,255,255,.48);font-size:.82rem;border-to
       <div class="cta-inner">
         <div class="cta-kicker"><i class="fas fa-robot"></i> AI is the skill of the decade</div>
         <h2>Start Building <em>Intelligent Systems</em></h2>
-        <p>Join 180+ learners already mastering Agentic AI. The tools exist. The demand is massive. The only missing piece is you.</p>
+        <p>Explore practical AI concepts and build projects that connect new tools with real business needs.</p>
         <div class="cta-actions">
           <a href="https://wa.me/254769329340?text=I'd%20like%20to%20enrol%20in%20the%20Agentic%20AI%20programme" target="_blank" rel="noopener" class="btn-cta-teal"><i class="fas fa-robot"></i> Enrol via WhatsApp</a>
           <a href="/contact" class="btn-cta-ghost"><i class="fas fa-envelope"></i> Ask a Question</a>

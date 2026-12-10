@@ -26,7 +26,10 @@ pool.on('error', (err) => {
     console.error('[DB] pool client error:', err.message);
 });
 
-pool.on('connect', () => {
+pool.on('connect', (client) => {
+    // Checked-out clients aren't covered by pool.on('error'); without this a dropped
+    // Neon socket during a migration query would crash the process.
+    client.on('error', (err) => console.error('[DB] active client error:', err.message));
     if (process.env.NODE_ENV !== 'production') console.log('[DB] new client connected');
 });
 
@@ -235,6 +238,10 @@ async function runStartupMigrations() {
         `ALTER TABLE courses ADD COLUMN IF NOT EXISTS sale_price NUMERIC(10,2)`,
         // allow_free_preview — used by instructor course update endpoint
         `ALTER TABLE courses ADD COLUMN IF NOT EXISTS allow_free_preview BOOLEAN DEFAULT false`,
+        // Correct the known typo in the published JavaScript course title.
+        `UPDATE courses
+         SET title = REPLACE(title, 'Master thr Logic', 'Master the Logic')
+         WHERE title LIKE '%Master thr Logic%'`,
     ];
 
     for (const sql of migrations) {

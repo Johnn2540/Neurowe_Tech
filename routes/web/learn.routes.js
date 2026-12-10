@@ -16,11 +16,18 @@ router.get('/learn', async (req, res) => {
                 SELECT c.*,
                        COALESCE(u.username,'NeurowexTech') AS instructor_name,
                        COALESCE((SELECT COUNT(*) FROM enrollments e WHERE e.course_id = c.id), 0)::int AS enrolled_count,
+                       cr.review_average,
+                       cr.review_count,
                        COALESCE((SELECT COUNT(cl.id) FROM course_lessons cl
                                  JOIN course_modules cm ON cl.module_id = cm.id
                                  WHERE cm.course_id = c.id), 0)::int AS total_lessons,
                        COALESCE((SELECT COUNT(*) FROM course_modules cm WHERE cm.course_id = c.id), 0)::int AS total_modules
                 FROM courses c LEFT JOIN users u ON c.instructor_id = u.id
+                LEFT JOIN LATERAL (
+                    SELECT ROUND(AVG(r.rating)::numeric, 1) AS review_average,
+                           COUNT(r.rating)::int AS review_count
+                    FROM course_reviews r WHERE r.course_id = c.id
+                ) cr ON true
                 WHERE c.published = true
                 ORDER BY c.featured DESC, c.created_at DESC
             `),
@@ -33,8 +40,8 @@ router.get('/learn', async (req, res) => {
                 SELECT (SELECT COUNT(*)                   FROM courses    WHERE published=true)                           AS total_courses,
                        (SELECT COUNT(DISTINCT category)   FROM courses    WHERE published=true)                           AS total_categories,
                        (SELECT COUNT(*)                   FROM enrollments)                                               AS total_enrollments,
-                       GREATEST((SELECT COUNT(DISTINCT instructor_id) FROM courses WHERE published=true
-                                                                       AND instructor_id IS NOT NULL), 1)                 AS total_instructors
+                       (SELECT COUNT(DISTINCT instructor_id) FROM courses WHERE published=true
+                                                                        AND instructor_id IS NOT NULL)                   AS total_instructors
             `),
         ]);
 
@@ -47,14 +54,19 @@ router.get('/learn', async (req, res) => {
             const ec   = parseInt(p.enrolled_count) || 0;
             const tl   = parseInt(p.total_lessons)  || 0;
             const tm   = parseInt(p.total_modules)  || 0;
-            const rat  = parseFloat(p.rating)       || 4.5;
+            const reviewCount = parseInt(p.review_count, 10) || 0;
+            const rating = reviewCount ? Number(p.review_average).toFixed(1) : null;
             return {
                 ...p,
+                title: (p.title || '').replace(/Master thr Logic/gi, 'Master the Logic'),
+                rating,
+                review_count: reviewCount,
                 enrolled_count:   ec,
                 total_lessons:    tl,
                 total_modules:    tm,
-                star_pct:         Math.round((rat / 5) * 100),
+                star_pct:         rating ? Math.round((Number(rating) / 5) * 100) : 0,
                 is_popular:       ec >= 50,
+                is_free:          parseFloat(p.price) === 0,
                 enrolled_label:   formatEnrolled(ec),
             };
         });
@@ -109,13 +121,25 @@ router.get('/learn/course/:id', async (req, res) => {
 
         const cR = await db.query(`
             SELECT c.*, COALESCE(u.username,'NeurowexTech') AS instructor_name,
+                   cr.review_average, cr.review_count,
                    u.email AS instructor_email,
                    COALESCE((SELECT COUNT(*) FROM enrollments e WHERE e.course_id=c.id),0) AS total_enrolled
             FROM courses c LEFT JOIN users u ON c.instructor_id=u.id
+            LEFT JOIN LATERAL (
+                SELECT ROUND(AVG(r.rating)::numeric, 1) AS review_average,
+                       COUNT(r.rating)::int AS review_count
+                FROM course_reviews r WHERE r.course_id = c.id
+            ) cr ON true
             WHERE c.id=$1 AND c.published=true
         `, [courseId]);
         if (!cR.rows.length) return res.status(404).render('404', { title: 'Course Not Found' });
-        const course = cR.rows[0];
+        const course = {
+            ...cR.rows[0],
+            title: (cR.rows[0].title || '').replace(/Master thr Logic/gi, 'Master the Logic'),
+            rating: parseInt(cR.rows[0].review_count, 10) > 0
+                ? Number(cR.rows[0].review_average).toFixed(1)
+                : null,
+        };
 
         const modulesR = await db.query(`
             SELECT cm.*,
@@ -144,14 +168,30 @@ router.get('/learn/course/:id', async (req, res) => {
         }
 
         const relatedR = await db.query(`
-            SELECT id,title,category,level,rating,image_url,price
-            FROM courses WHERE category=$1 AND id!=$2 AND published=true LIMIT 3
+            SELECT c.id,c.title,c.category,c.level,c.image_url,c.price,
+                   cr.review_average, cr.review_count
+            FROM courses c
+            LEFT JOIN LATERAL (
+                SELECT ROUND(AVG(r.rating)::numeric, 1) AS review_average,
+                       COUNT(r.rating)::int AS review_count
+                FROM course_reviews r WHERE r.course_id = c.id
+            ) cr ON true
+            WHERE c.category=$1 AND c.id!=$2 AND c.published=true LIMIT 3
         `, [course.category, courseId]);
 
         return res.render('course-detail', {
             title: `${course.title} – NeurowexTech Learn`,
-            course, modules, totalLessons, isEnrolled, enrollmentProgress, enrollmentId,
-            relatedCourses: relatedR.rows||[],
+            course, modules, totalModules: modules.length, totalLessons, isEnrolled, enrollmentProgress, enrollmentId,
+            relatedCourses: (relatedR.rows || []).map(related => {
+                const reviewCount = parseInt(related.review_count, 10) || 0;
+                const rating = reviewCount ? Number(related.review_average).toFixed(1) : null;
+                return {
+                    ...related,
+                    title: (related.title || '').replace(/Master thr Logic/gi, 'Master the Logic'),
+                    rating,
+                    review_count: reviewCount,
+                };
+            }),
         });
     } catch (err) {
         console.error('[learn] course detail error:', err);
@@ -296,8 +336,13 @@ router.get('/my-learning', isAuthenticated, async (req, res) => {
             `, [userId]).catch(() => ({ rows: [{ total: 0 }] })),
             db.query(`
                 SELECT c.id, c.title, c.category, c.level,
-                       COALESCE(c.rating,4.5) AS rating, c.image_url
+                       cr.review_average AS rating, cr.review_count, c.image_url
                 FROM courses c
+                LEFT JOIN LATERAL (
+                    SELECT ROUND(AVG(r.rating)::numeric, 1) AS review_average,
+                           COUNT(r.rating)::int AS review_count
+                    FROM course_reviews r WHERE r.course_id = c.id
+                ) cr ON true
                 WHERE c.published=true
                   AND c.id NOT IN (
                       SELECT course_id FROM enrollments WHERE user_id=$1

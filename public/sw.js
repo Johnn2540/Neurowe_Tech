@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'neurowextech-v1';
+const CACHE = 'neurowextech-v3'; // bump to purge old images & scripts on deploy
 
 // Core assets to pre-cache on install
 const PRECACHE = [
@@ -10,6 +10,8 @@ const PRECACHE = [
   '/icons/icon-maskable.svg',
   '/images/logo.png',
   '/js/widget.js',
+  '/js/enquire.js',
+  '/css/typography.css?v=2',
   '/js/pwa-install.js',
 ];
 

@@ -29,19 +29,19 @@
     ],
     faqs: [
       { question: 'How much does a basic website cost?',       answer: 'A basic 3–5 page website starts from **KSh 13,000**. It includes mobile responsiveness, basic SEO, and a contact form — delivered in about 2 weeks.' },
-      { question: 'Who is the founder of NeurowexTech?',       answer: '**Johnston J** is the founder and CEO of NeurowexTech. He built the company with a mission to make world-class digital solutions accessible across Africa, leading a team that has now delivered 500+ projects across 20+ countries.' },
+      { question: 'Who is the founder of NeurowexTech?',       answer: '**Johnstone J.** is the founder of NeurowexTech. The company is based in Nairobi and builds digital products for businesses.' },
       { question: 'How long does it take to build a website?', answer: '**Basic website:** 1–2 weeks\n**Business site with CMS:** 2–4 weeks\n**E-commerce store:** 3–6 weeks\n**Custom web app:** 4–8 weeks\n**Mobile app:** 6–12 weeks\n\nTimeline depends on scope and feedback speed.' },
       { question: 'Do you offer post-launch support?',         answer: 'Yes — all packages include at least **1 month of free support**. Extended maintenance plans are available. We\'re here after launch for bug fixes, updates, and guidance.' },
       { question: 'What technologies do you use?',             answer: 'We use **React, Next.js, Node.js, Python, Flutter** (mobile), and **PostgreSQL/MySQL**. We pick the best stack for your project and budget.' },
       { question: 'Can I pay in instalments?',                 answer: 'Yes. We offer **50% upfront + 50% on delivery**. For larger projects, milestone-based billing is available. Payment via M-Pesa, bank transfer, or PayPal.' },
-      { question: 'Do you work with clients outside Kenya?',   answer: 'Absolutely — we work with clients in **20+ countries**. Payments via M-Pesa, bank transfer, PayPal, or Wise.' },
-      { question: 'How do I enrol in a course?',               answer: 'Create a free account at **/sign_up**, browse courses at **/learn**, and click **Enrol**. Some courses are completely free to start!' },
+      { question: 'Do you work with clients outside Kenya?',   answer: 'Yes. Contact us to discuss remote collaboration and payment options for your project.' },
+      { question: 'How do I enrol in a course?',               answer: 'Browse courses at **/learn** and click **Enrol Now**. Free courses unlock instantly once you sign in. For paid courses, send the short request form (or chat with us on WhatsApp) — we confirm payment with you directly and unlock the course in your account.' },
       { question: 'Are the courses free?',                     answer: 'Some introductory content is **completely free**. Full access depends on the course tier — check **/learn** for pricing. We regularly run discounts and free trials.' },
       { question: 'Do you offer discounts?',                   answer: 'Yes! We offer **student discounts**, early-bird pricing, and seasonal promotions. Contact us to ask about current deals.' },
     ],
     team: [
-      { name: 'Johnston J',        role: 'Founder & CEO',         bio: 'Visionary leader building world-class digital solutions from Kenya to the world. 5+ years driving innovation in web, mobile, and AI.' },
-      { name: 'NeurowexTech Team', role: 'Development & Design',  bio: 'A skilled team of developers, designers, and digital strategists who have delivered 500+ projects across 20+ countries.' },
+      { name: 'Johnstone J.',      role: 'Founder & CTO',          bio: 'Leads product planning and engineering at NeurowexTech.' },
+      { name: 'NeurowexTech Team', role: 'Development & Design',  bio: 'Builds websites, apps, online stores, and digital products for businesses.' },
     ],
     courses: [
       { title: 'Full-Stack Web Development',       category: 'Programming', level: 'Beginner → Advanced', price: 'Free to start' },
@@ -54,7 +54,7 @@
       { title: 'Kids Coding Bootcamp',             category: 'Kids',        level: 'All ages',            price: 'Paid' },
     ],
     contact: { email: 'techneurowex@gmail.com', phone: '+254 769 329 340', whatsapp: '+254769329340' },
-    stats:   { projects: '500+', countries: '20+', rating: '4.9/5', clients: '300+', years: '5+' },
+    stats:   {},
   };
 
   var _data = null;
@@ -92,32 +92,32 @@
 
   // ─── Live notification messages ──────────────────────────────────────────────
   var LIVE_NOTIFS = [
-    { icon: '🕐', text: '24/7 support — always here for you' },
-    { icon: '✅', text: 'Websites from KSh 13,000 · no hidden fees' },
-    { icon: '⚡', text: 'Websites built in just 1–2 weeks' },
+    { icon: '🕐', text: 'Talk with us about your project goals' },
+    { icon: '✅', text: 'Websites and apps for growing businesses' },
+    { icon: '⚡', text: 'Get a project quote based on your scope' },
     { icon: '📱', text: 'Free consultation — book yours today' },
-    { icon: '🌍', text: 'Trusted by clients in 20+ countries' },
-    { icon: '⭐', text: '4.9 / 5 rating · 300+ satisfied clients' },
-    { icon: '🚀', text: '500+ successful projects delivered' },
-    { icon: '💬', text: 'Average reply time: under 2 hours' },
+    { icon: '🌍', text: 'Based in Nairobi, Kenya' },
+    { icon: '⭐', text: 'Explore the projects in our portfolio' },
+    { icon: '🚀', text: 'Plan, build, and launch your digital product' },
+    { icon: '💬', text: 'Send us a message to get started' },
     { icon: '🎓', text: 'Free courses — start learning today' },
     { icon: '🔒', text: 'Secure, fast & SEO-optimised websites' },
     { icon: '📈', text: 'Sites that rank on Google — built-in SEO' },
-    { icon: '💳', text: 'Flexible payments — 50% now, 50% on delivery' },
-    { icon: '🏆', text: "Kenya's top-rated digital agency" },
+    { icon: '💳', text: 'Ask us about payment options for your project' },
+    { icon: '🏆', text: 'Web, mobile, e-commerce, AI, and design services' },
     { icon: '🎁', text: 'Student & startup discounts available' },
     { icon: '🤝', text: 'Post-launch support in every package' },
   ];
 
   var TEASER_MSGS = [
-    '👋 ' + timeGreeting() + '! A basic website is just KSh 13,000. Ask me anything!',
+    '👋 ' + timeGreeting() + '! Tell us what you want to build and we can help scope it.',
     '🎓 Free Academy courses available — explore them now!',
-    '⚡ We build websites in as little as 1–2 weeks!',
+    '⚡ Need a website or app? Tell us about your project.',
     '💬 Our team is online right now — how can we help?',
-    '🌍 Trusted by 300+ clients across 20+ countries. Let\'s work together!',
+    '🌍 Based in Nairobi and available to discuss remote projects.',
     '🔒 Secure, SEO-optimised websites — built for results!',
-    '📈 Free project quote — we respond in under 2 hours!',
-    '🕐 24/7 support — we\'re always here for you.',
+    '📈 Ask for a project quote based on your requirements.',
+    '🕐 Message us to discuss your project and support needs.',
   ];
 
   // ─── Intent detection ────────────────────────────────────────────────────────
@@ -369,7 +369,7 @@
         return { text: '🖥️ We\'re really proud of what we\'ve built together with our clients! Over **500 projects** delivered across e-commerce, fintech, healthtech, and EdTech — from Kenya to clients all over the world.\n\nA few highlights: FitSync, ChatSphere, TaskFlow, MediBook, ShopEase, EduLearn & more!\n\n[Check out our full portfolio →](/portfolio)', intent: intent };
 
       case 'location':
-        return { text: '📍 We\'re based in **Kenya** 🇰🇪 — but distance is never a barrier for us! We\'ve worked with clients across **20+ countries** and we\'re very comfortable collaborating remotely.\n\nFeel free to [reach out →](/contact) and we can set up a call or virtual meeting anytime.', intent: intent };
+        return { text: '📍 We\'re based in **Nairobi, Kenya** and can discuss remote collaboration for your project.\n\nFeel free to [reach out →](/contact) to talk about what you need.', intent: intent };
 
       case 'web':
         return { text: '🌐 Web development is honestly what we love most! Here\'s a quick rundown:\n\n• **Basic website** — from **KSh 13,000** · ready in 1–2 weeks\n• **Business site with CMS** — from **KSh 35,000** · 2–4 weeks\n• **Custom web app** — from **KSh 60,000** · 4–8 weeks\n\nWe work with React, Next.js, Node.js, WordPress and more — whatever fits your project best.\n\n[Get a quote →](/contact) | [See our work →](/portfolio)', intent: intent };
@@ -390,13 +390,13 @@
         return { text: '🛡️ We don\'t just hand things over and disappear — we stay with you! Every package includes at least **1 month of free support** after launch.\n\n• Ongoing maintenance plans available if you want more coverage\n• Bug fixes, updates & hosting help — we\'ve got you\n• We\'ll always get back to you **within 24 hours**\n\n[Talk to us about a support plan →](/contact)', intent: intent };
 
       case 'payment':
-        return { text: '💳 We try to make paying as easy as possible! Here\'s how it works:\n\n• **M-Pesa** — till number available, super convenient\n• Bank transfer — KCB, Equity, NCBA\n• PayPal & Wise — for our international clients\n• **50% upfront, 50% on delivery** — no surprises\n• Milestone payments available for larger projects\n\n[Request an invoice →](/contact)', intent: intent };
+        return { text: '💳 We try to make paying as easy as possible! Here\'s how it works:\n\n• We don\'t take card payments on the site — our team shares payment details with you **directly on WhatsApp** once your order is confirmed\n• **M-Pesa**, bank transfer (KCB, Equity, NCBA), PayPal & Wise\n• **50% upfront, 50% on delivery** — no surprises\n• Milestone payments available for larger projects\n\n[Chat on WhatsApp →](https://wa.me/254769329340) or [send a request →](/contact)', intent: intent };
 
       case 'discount':
         return { text: '🎁 We love making it work for people! Here are some ways you could save:\n\n• **Student/graduate discount** — just let us know, we\'re happy to help\n• **Referral bonus** — send a client our way and we\'ll knock KSh 5,000 off your next project\n• **Bundle deals** — combine services and we\'ll sort you out\n• **Seasonal promos** — follow us or just ask what\'s on!\n\n[Ask about a deal →](/contact)', intent: intent };
 
       case 'testimonials':
-        return { text: '⭐ We really value the trust our clients put in us — here\'s what a couple of them had to say:\n\n*"NeurowexTech delivered our MVP in 5 weeks. Incredibly responsive and talented."* — John S., TechStartup Inc.\n\n*"Our e-commerce sales tripled after the redesign. Highly recommended!"* — Sarah C., ShopEase\n\nWe\'re sitting at **4.9 / 5** · **300+ happy clients** · **20+ countries** 😊\n\n[See our portfolio →](/portfolio)', intent: intent };
+        return { text: '⭐ You can browse examples of our work in the [portfolio](/portfolio). If you\'d like to discuss a similar project, [contact us](/contact) and tell us what you want to build.', intent: intent };
 
       case 'urgent':
         return { text: '🚨 **We hear you — let\'s move fast!**\n\nThe quickest way to reach us right now:\n\n💬 **WhatsApp:** [Message our team now](https://wa.me/' + ((d.contact || {}).whatsapp || FALLBACK.contact.whatsapp).replace(/\D/g,'') + ')\n📞 **Call:** ' + ((d.contact || {}).phone || FALLBACK.contact.phone) + '\n\nWe do offer **rush delivery** for select projects. Just share your deadline and we\'ll be straight with you about whether we can make it!', intent: intent };
@@ -418,7 +418,7 @@
           if (topScore >= 1 && bestFaq) return { text: '**' + bestFaq.question + '**\n\n' + bestFaq.answer, intent: intent };
         }
         var c2 = d.contact || {};
-        return { text: 'Happy to help! Here\'s what I can answer for you:\n\n• **Pricing** — websites from KSh 13,000\n• **Services** — web, mobile, AI & more\n• **Academy** — courses & certificates\n• **Compare plans** — find the right fit\n• **Portfolio** — 500+ projects delivered\n\n' + (c2.email ? 'Or just email us at **' + c2.email + '** and we\'ll reply personally 😊' : '[Contact us →](/contact) and we\'ll get back to you personally'), intent: intent };
+        return { text: 'I can help with:\n\n• **Services** — websites, apps, e-commerce, AI, and design\n• **Academy** — available courses and pricing\n• **Portfolio** — examples of our work\n• **Project planning** — share what you need and we\'ll help scope it\n\n' + (c2.email ? 'Or email us at **' + c2.email + '** to get started.' : '[Contact us →](/contact)'), intent: intent };
       }
 
       case 'compare': {
@@ -777,7 +777,7 @@
     /* live activity notification */
     '<div class="nw-notif" id="nwNotif">',
       '<span class="nw-notif-icon" id="nwNotifIcon">⚡</span>',
-      '<span class="nw-notif-text" id="nwNotifText">24/7 support — always here for you</span>',
+      '<span class="nw-notif-text" id="nwNotifText">Tell us what you want to build</span>',
     '</div>',
 
     /* teaser bubble */
@@ -1049,7 +1049,7 @@
       var t1 = self._showTyping();
       setTimeout(function () {
         t1.remove();
-        self._addBot(timeGreeting() + '! 👋 I\'m NeurowexTech\'s virtual assistant — here to help you 24/7.');
+        self._addBot(timeGreeting() + '! 👋 I\'m NeurowexTech\'s virtual assistant. Ask me about our services, courses, or how to get in touch.');
         var t2 = self._showTyping();
         setTimeout(function () {
           t2.remove();

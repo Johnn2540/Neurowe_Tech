@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
 <style>
 :root{--primary:#1c2b4a;--primary-d:#111d33;--primary-l:#2d4270;--accent:#e05c2a;--accent-d:#c44e21;--accent-l:#f07040;--accent-pale:rgba(224,92,42,.08);--blue:#2563eb;--blue-d:#1d4ed8;--blue-l:#3b82f6;--blue-pale:rgba(37,99,235,.07);--blue-pale2:rgba(37,99,235,.13);--ink:#0f172a;--ink-2:#1e293b;--slate:#64748b;--slate-l:#94a3b8;--mist:#e2e8f0;--ghost:#f8fafc;--surface:#f1f5f9;--emerald:#059669;--teal:#0d9488;--gold:#d97706;--g-blue:linear-gradient(135deg,#2563eb,#1d4ed8);--g-accent:linear-gradient(135deg,#e05c2a,#c44e21);--g-primary:linear-gradient(135deg,#1c2b4a,#2d4270);--g-brand:linear-gradient(135deg,#1c2b4a 0%,#2563eb 50%,#e05c2a 100%);--r-md:8px;--r-lg:12px;--r-xl:16px;--r-2xl:20px;--r-pill:999px;--nav-h:66px;--sh-sm:0 1px 3px rgba(15,23,42,.06);--sh-md:0 4px 16px rgba(15,23,42,.08),0 2px 6px rgba(15,23,42,.05);--sh-lg:0 12px 40px rgba(15,23,42,.12),0 4px 12px rgba(15,23,42,.06);--sh-xl:0 20px 60px rgba(15,23,42,.16);--sh-blue:0 4px 18px rgba(37,99,235,.28);--sh-accent:0 4px 18px rgba(224,92,42,.28);--ease:cubic-bezier(.4,0,.2,1);--t:.22s var(--ease);--font-display:'Instrument Serif',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -467,11 +467,11 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
         </div>
       </div>
       <div class="page-hero-img" data-aos="fade-left" data-aos-delay="100">
-        <img src="/images/ecommerce.jpg" alt="E-Commerce" loading="lazy" onerror="this.src='https://placehold.co/700x400/1c2b4a/white?text=E-Commerce'">
+        <img src="/images/ecommerce.jpg" alt="E-Commerce" loading="lazy" onerror="this.onerror=null;this.src='/images/ecommerce.jpg'">
         <div class="page-hero-stat-row">
-          <div class="phs"><div class="phs-val" style="color:#34d399">80+</div><div class="phs-lbl">Stores Launched</div></div>
+          <div class="phs"><div class="phs-val" style="color:#34d399">Online</div><div class="phs-lbl">Storefronts</div></div>
           <div class="phs"><div class="phs-val" style="color:rgba(147,197,253,1)">M-Pesa</div><div class="phs-lbl">Integrated</div></div>
-          <div class="phs"><div class="phs-val" style="color:rgba(251,146,60,.95)">2×</div><div class="phs-lbl">Avg Sales Lift</div></div>
+          <div class="phs"><div class="phs-val" style="color:rgba(251,146,60,.95)">Checkout</div><div class="phs-lbl">Customer journey</div></div>
         </div>
       </div>
     </div>
@@ -500,7 +500,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
     <div class="text-center" style="margin-bottom:52px;" data-aos="fade-up">
       <div class="section-tag">How We Launch</div>
       <h2 class="section-title">Your Store Launch <span class="g-blue">Process</span></h2>
-      <p class="section-sub" style="margin:0 auto;">From brief to first sale in as little as 4 weeks — a proven process refined across 80+ stores.</p>
+       <p class="section-sub" style="margin:0 auto;">We plan the work from your brief through store setup, testing, and launch.</p>
     </div>
     <div class="process-grid">
       <div class="process-card card-white" data-aos="fade-up" data-aos-delay="60"><div class="process-icon" style="background:rgba(5,150,105,.09)"><i class="fas fa-tasks" style="color:var(--emerald)"></i></div><div class="process-num">01</div><h4>Requirements & Strategy</h4><p>Product catalogue review, payment gateway selection, shipping strategy, and full feature scoping with fixed pricing.</p></div>
@@ -532,7 +532,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
           <li><i class="fas fa-times no"></i> Multi-Currency</li>
           <li><i class="fas fa-times no"></i> Advanced Analytics</li>
         </ul>
-        <div style="margin-top:18px;"><a href="/contact" class="btn-outline" style="width:100%;justify-content:center;">Get Started</a></div>
+        <div style="margin-top:18px;"><a href="/contact" data-enquire="service" data-item="E-commerce store — Starter package" data-price="Ksh 18,999" class="btn-outline" style="width:100%;justify-content:center;">Get Started</a></div>
       </div>
       <div class="pricing-card featured" data-aos="fade-up" data-aos-delay="60">
         <span class="badge-hot">Most Popular</span>
@@ -547,7 +547,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
           <li><i class="fas fa-check ok"></i> Product Reviews & Ratings</li>
           <li><i class="fas fa-check ok"></i> 6 Months Support</li>
         </ul>
-        <div style="margin-top:18px;"><a href="/contact" class="btn-accent" style="width:100%;justify-content:center;">Get Started</a></div>
+        <div style="margin-top:18px;"><a href="/contact" data-enquire="service" data-item="E-commerce store — Growth package" data-price="Ksh 34,999" class="btn-accent" style="width:100%;justify-content:center;">Get Started</a></div>
       </div>
       <div class="pricing-card card-white" data-aos="fade-up" data-aos-delay="120">
         <div class="price-tier">Enterprise · Large catalogues & marketplaces</div>
@@ -561,7 +561,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
           <li><i class="fas fa-check ok"></i> Dedicated Account Manager</li>
           <li><i class="fas fa-check ok"></i> SLA Agreement</li>
         </ul>
-        <div style="margin-top:18px;"><a href="/contact" class="btn-outline" style="width:100%;justify-content:center;">Contact Us</a></div>
+        <div style="margin-top:18px;"><a href="/contact" data-enquire="service" data-item="E-commerce store — Enterprise package" data-price="Custom" class="btn-outline" style="width:100%;justify-content:center;">Contact Us</a></div>
       </div>
     </div>
   </div>
@@ -580,7 +580,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
       <div class="why-card" data-aos="fade-up" data-aos-delay="120"><div class="why-icon" style="background:rgba(224,92,42,.16)"><i class="fas fa-tachometer-alt" style="color:rgba(251,146,60,.9)"></i></div><h3>Speed Optimised</h3><p>Every store we build scores 90+ on Google PageSpeed. Faster pages = more sales — we've proven this every time.</p><div class="why-badge wb-orange">⚡ 90+ PageSpeed</div></div>
       <div class="why-card" data-aos="fade-up" data-aos-delay="180"><div class="why-icon" style="background:rgba(5,150,105,.16)"><i class="fas fa-shield-alt" style="color:rgba(52,211,153,.9)"></i></div><h3>Secure by Default</h3><p>SSL, PCI-DSS compliant checkout, fraud detection, and data encryption — your customers shop with confidence.</p><div class="why-badge wb-green">🔒 PCI-DSS Ready</div></div>
       <div class="why-card" data-aos="fade-up" data-aos-delay="240"><div class="why-icon" style="background:rgba(28,43,74,.25)"><i class="fas fa-boxes" style="color:rgba(147,197,253,.8)"></i></div><h3>Smart Inventory</h3><p>Real-time stock management, low-stock alerts, multi-warehouse support, and automated reorder points built in.</p><div class="why-badge wb-blue">📦 Full Control</div></div>
-      <div class="why-card" data-aos="fade-up" data-aos-delay="300"><div class="why-icon" style="background:rgba(224,92,42,.16)"><i class="fas fa-mobile-alt" style="color:rgba(251,146,60,.9)"></i></div><h3>Mobile Commerce Ready</h3><p>80% of shopping in Kenya happens on mobile. Our stores are designed mobile-first and feel native on every device.</p><div class="why-badge wb-orange">📱 Mobile-First</div></div>
+       <div class="why-card" data-aos="fade-up" data-aos-delay="300"><div class="why-icon" style="background:rgba(224,92,42,.16)"><i class="fas fa-mobile-alt" style="color:rgba(251,146,60,.9)"></i></div><h3>Mobile Commerce Ready</h3><p>We design store experiences for phones and tablets, with responsive layouts and streamlined checkout flows.</p><div class="why-badge wb-orange">📱 Mobile-First</div></div>
       <div class="why-card" data-aos="fade-up" data-aos-delay="360" style="background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(224,92,42,.1));border-color:rgba(37,99,235,.2);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;">
         <div style="font-size:2.5rem;font-weight:400;color:#fff;font-family:var(--font-mono);line-height:1;margin-bottom:6px">2×</div>
         <div style="font-size:.75rem;font-weight:700;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px">Average Sales Growth</div>
@@ -595,10 +595,10 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
 <div class="stats-band">
   <div class="container">
     <div class="stats-band-grid">
-      <div class="stat-item" data-aos="fade-up"><div class="stat-num sn-blue"><span class="counter" data-target="80">0</span>+</div><div class="stat-label">Stores Launched</div></div>
-      <div class="stat-item" data-aos="fade-up" data-aos-delay="60"><div class="stat-num sn-orange">2×</div><div class="stat-label">Average Sales Growth</div></div>
-      <div class="stat-item" data-aos="fade-up" data-aos-delay="120"><div class="stat-num sn-blue"><span class="counter" data-target="4">0</span> wks</div><div class="stat-label">Average Launch Time</div></div>
-      <div class="stat-item" data-aos="fade-up" data-aos-delay="180"><div class="stat-num sn-orange"><span class="counter" data-target="98">0</span>%</div><div class="stat-label">Client Satisfaction</div></div>
+       <div class="stat-item" data-aos="fade-up"><div class="stat-num sn-blue">Storefront</div><div class="stat-label">Product catalogue</div></div>
+       <div class="stat-item" data-aos="fade-up" data-aos-delay="60"><div class="stat-num sn-orange">Payments</div><div class="stat-label">Checkout integration</div></div>
+       <div class="stat-item" data-aos="fade-up" data-aos-delay="120"><div class="stat-num sn-blue">Delivery</div><div class="stat-label">Fulfilment workflows</div></div>
+       <div class="stat-item" data-aos="fade-up" data-aos-delay="180"><div class="stat-num sn-orange">Insights</div><div class="stat-label">Store analytics</div></div>
     </div>
   </div>
 </div>
@@ -647,9 +647,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
             <a href="https://wa.me/254769329340" target="_blank" rel="noopener noreferrer" class="fsoc wa"><i class="fab fa-whatsapp"></i></a>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span style="background:rgba(5,150,105,.1);color:#34d399;border:1px solid rgba(5,150,105,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700;">✓ NDA Protected</span>
-            <span style="background:rgba(37,99,235,.1);color:rgba(147,197,253,.9);border:1px solid rgba(37,99,235,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700;">⭐ 4.9/5 Rating</span>
-            <span style="background:rgba(224,92,42,.1);color:rgba(251,146,60,.9);border:1px solid rgba(224,92,42,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700;">🚀 6-Week MVPs</span>
+            <span style="background:rgba(5,150,105,.1);color:#34d399;border:1px solid rgba(5,150,105,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700;">✓ NDA by request</span>
           </div>
         </div>
         <div>
@@ -694,9 +692,9 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
     </div>
   </div>
 </footer>
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 <script>
-AOS.init({duration:750,once:true,offset:55,easing:'ease-out-cubic'});
+window.AOS&&AOS.init({duration:750,once:true,offset:55,easing:'ease-out-cubic'});
 /* SCROLL PROGRESS */
 var scrollPrg=document.getElementById('scroll-progress'),navbar=document.getElementById('mainNav'),backTop=document.getElementById('back-to-top');
 window.addEventListener('scroll',function(){var st=window.pageYOffset,dh=document.documentElement.scrollHeight-window.innerHeight;scrollPrg.style.width=(dh>0?st/dh*100:0)+'%';navbar.classList.toggle('scrolled',st>40);backTop.classList.toggle('visible',st>400);},{passive:true});

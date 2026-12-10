@@ -185,6 +185,10 @@
             transition: all 0.3s ease;
         }
         .enroll-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,99,235,0.3); }
+        .sidebar-course-img { margin-bottom: 18px; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; background: #e2e8f0; }
+        .sidebar-course-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .enroll-wa-btn { display:flex; align-items:center; justify-content:center; width:100%; margin-top:10px; padding:12px; border-radius:12px; background:#25D366; color:#fff; font-weight:700; text-decoration:none; transition:transform .15s, box-shadow .15s; }
+        .enroll-wa-btn:hover { color:#fff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,0.3); }
         .enrolled-btn {
             background: var(--green);
             color: white;
@@ -352,7 +356,11 @@
                 <h1 class="course-title">{{course.title}}</h1>
                 <p class="text-muted mb-3">{{course.description}}</p>
                 <div class="d-flex gap-4 mb-3">
-                    <span><i class="fas fa-star text-warning"></i> {{course.rating}} rating</span>
+                    {{#if course.review_count}}
+                    <span><i class="fas fa-star text-warning"></i> {{course.rating}} · {{course.review_count}} reviews</span>
+                    {{else}}
+                    <span>New course · no reviews yet</span>
+                    {{/if}}
                     <span><i class="fas fa-users"></i> {{course.enrolled_count}} students enrolled</span>
                     <span><i class="far fa-clock"></i> {{course.total_duration}}</span>
                 </div>
@@ -363,9 +371,12 @@
             </div>
             <div class="col-lg-4">
                 <div class="sidebar-card">
+                    <div class="sidebar-course-img">
+                        <img src="{{course.image_url}}" alt="{{course.title}}" width="640" height="360" onerror="this.onerror=null;this.src='/images/course-placeholder.jpg'">
+                    </div>
                     <div class="text-center mb-3">
                         <div class="course-price" style="font-size: 2rem; font-weight: 800; color: var(--primary);">
-                            {{#if (eq course.price 0)}}Free{{else}}Kshs. {{course.price}}{{/if}}
+                            {{#if (isPaid course.price)}}Ksh {{money course.price}}{{else}}Free{{/if}}
                         </div>
                     </div>
                     
@@ -381,17 +392,49 @@
                                 </div>
                             </div>
                         {{else}}
-                            <button class="enroll-btn" id="enrollBtn">
-                                <i class="fas fa-shopping-cart me-2"></i> Enroll Now
+                            {{#if (isPaid course.price)}}
+                            <button type="button" class="enroll-btn" data-enquire="course" data-item="{{course.title}}" data-price="{{course.price}}" data-course-id="{{course.id}}">
+                                <i class="fas fa-paper-plane me-2"></i> Request Enrolment
                             </button>
+                            <a href="https://wa.me/254769329340?text={{encode (concat "*ENROLMENT REQUEST*
+
+Course: " course.title "
+Programme fee: Ksh " (money course.price) "
+
+Please confirm the start date and payment details.")}}" target="_blank" rel="noopener noreferrer" class="enroll-wa-btn">
+                                <i class="fab fa-whatsapp me-2"></i> Ask on WhatsApp
+                            </a>
+                            <div class="text-center mt-2"><small class="text-muted">We confirm payment with you directly, then unlock the course in your account.</small></div>
+                            {{else}}
+                            <button class="enroll-btn" id="enrollBtn">
+                                <i class="fas fa-play-circle me-2"></i> Enroll for Free
+                            </button>
+                            {{/if}}
                         {{/if}}
                     {{else}}
-                        <a href="/login" class="enroll-btn" style="display: block; text-align: center;">
+                        {{#if (isPaid course.price)}}
+                        <button type="button" class="enroll-btn" data-enquire="course" data-item="{{course.title}}" data-price="{{course.price}}" data-course-id="{{course.id}}">
+                            <i class="fas fa-paper-plane me-2"></i> Request Enrolment
+                        </button>
+                        <a href="https://wa.me/254769329340?text={{encode (concat "*ENROLMENT REQUEST*
+
+Course: " course.title "
+Programme fee: Ksh " (money course.price) "
+
+Please confirm the start date and payment details.")}}" target="_blank" rel="noopener noreferrer" class="enroll-wa-btn">
+                            <i class="fab fa-whatsapp me-2"></i> Ask on WhatsApp
+                        </a>
+                        <div class="text-center mt-2">
+                            <small class="text-muted">Already have an account? <a href="/login?next=/learn/course/{{course.id}}">Log in</a> so we can unlock it for you.</small>
+                        </div>
+                        {{else}}
+                        <a href="/login?next=/learn/course/{{course.id}}" class="enroll-btn" style="display: block; text-align: center;">
                             <i class="fas fa-sign-in-alt me-2"></i> Login to Enroll
                         </a>
                         <div class="text-center mt-2">
                             <small class="text-muted">New here? <a href="/sign_up">Create an account</a></small>
                         </div>
+                        {{/if}}
                     {{/if}}
                     
                     <hr class="my-3">
@@ -482,12 +525,6 @@
                     </div>
                     <div class="col-md-10">
                         <h5 class="mb-1">{{course.instructor_name}}</h5>
-                        <p class="text-muted small">{{instructorBio}}</p>
-                        <div class="d-flex gap-3">
-                            <span><i class="fas fa-star text-warning"></i> {{instructorRating}} Instructor rating</span>
-                            <span><i class="fas fa-users"></i> {{instructorStudents}} students</span>
-                            <span><i class="fas fa-book"></i> {{instructorCourses}} courses</span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -514,11 +551,11 @@
                 <div class="mt-3">
                     {{#each relatedCourses}}
                     <a href="/learn/course/{{this.id}}" class="related-course-card">
-                        <img src="{{this.image_url}}" alt="{{this.title}}" class="related-course-img" onerror="this.src='https://placehold.co/60x60/2563eb/white?text=C'">
+                        <img src="{{this.image_url}}" alt="{{this.title}}" class="related-course-img" onerror="this.onerror=null;this.src='/images/course-placeholder.jpg'">
                         <div>
                             <div class="fw-bold small">{{this.title}}</div>
                             <div class="text-muted small">{{this.category}} • {{this.level}}</div>
-                            <div><i class="fas fa-star text-warning"></i> {{this.rating}}</div>
+                            {{#if this.review_count}}<div><i class="fas fa-star text-warning"></i> {{this.rating}} · {{this.review_count}} reviews</div>{{else}}<div>New course</div>{{/if}}
                         </div>
                     </a>
                     {{/each}}

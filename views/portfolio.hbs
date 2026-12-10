@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 <style>
 :root {
   --primary:#1c2b4a; --primary-d:#111d33; --primary-l:#2d4270;
@@ -598,20 +598,20 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
       <p class="pf-hero-sub">From MVPs to full-scale platforms — every project is crafted with precision, shipped on time, and built to scale. Browse our latest client work.</p>
       <div class="pf-hero-stats">
         <div class="pf-stat">
-          <div class="pf-stat-val"><span class="counter accent" data-target="500">0</span><span class="accent">+</span></div>
-          <div class="pf-stat-lbl">Projects Delivered</div>
+           <div class="pf-stat-val accent">Selected</div>
+           <div class="pf-stat-lbl">Project work</div>
         </div>
         <div class="pf-stat">
-          <div class="pf-stat-val"><span class="counter blue" data-target="20">0</span><span class="blue">+</span></div>
-          <div class="pf-stat-lbl">Countries Served</div>
+           <div class="pf-stat-val blue">Web</div>
+           <div class="pf-stat-lbl">Digital products</div>
         </div>
         <div class="pf-stat">
-          <div class="pf-stat-val" style="color:#fff;font-size:clamp(1.4rem,3vw,2rem)">4.9<span style="color:var(--gold);font-size:1.1rem">★</span></div>
-          <div class="pf-stat-lbl">Client Rating</div>
+           <div class="pf-stat-val" style="color:#fff;font-size:clamp(1.4rem,3vw,2rem)">Design</div>
+           <div class="pf-stat-lbl">Brand and product work</div>
         </div>
         <div class="pf-stat">
-          <div class="pf-stat-val" style="color:#fff">~<span class="counter blue" data-target="6">0</span><span style="font-size:1rem;color:rgba(255,255,255,.5);font-family:var(--font-body)"> wks</span></div>
-          <div class="pf-stat-lbl">MVP Average</div>
+           <div class="pf-stat-val" style="color:#fff">Apps</div>
+           <div class="pf-stat-lbl">Web and mobile</div>
         </div>
       </div>
     </div>
@@ -809,9 +809,7 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
             <a href="https://wa.me/254769329340" target="_blank" rel="noopener noreferrer" class="fsoc wa" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <span style="background:rgba(5,150,105,.1);color:#34d399;border:1px solid rgba(5,150,105,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700;">✓ NDA Protected</span>
-            <span style="background:rgba(37,99,235,.1);color:rgba(147,197,253,.9);border:1px solid rgba(37,99,235,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700;">⭐ 4.9/5 Rating</span>
-            <span style="background:rgba(224,92,42,.1);color:rgba(251,146,60,.9);border:1px solid rgba(224,92,42,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700;">🚀 6-Week MVPs</span>
+            <span style="background:rgba(5,150,105,.1);color:#34d399;border:1px solid rgba(5,150,105,.2);border-radius:6px;padding:3px 9px;font-size:.67rem;font-weight:700;">✓ NDA by request</span>
           </div>
         </div>
         <div>
@@ -864,9 +862,9 @@ footer{background:#060d1e;color:rgba(255,255,255,.5);font-size:.82rem;border-top
   </div>
 </footer>
 
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 <script>
-AOS.init({duration:720,once:true,offset:50,easing:'ease-out-cubic'});
+window.AOS&&AOS.init({duration:720,once:true,offset:50,easing:'ease-out-cubic'});
 
 /* CURSOR */
 (function(){var dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring'),lbl=document.getElementById('cursor-label');if(!dot||!ring)return;var mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;document.addEventListener('mouseleave',function(){document.body.classList.add('cursor-hidden');});document.addEventListener('mouseenter',function(){document.body.classList.remove('cursor-hidden');});document.addEventListener('mousedown',function(){document.body.classList.add('cursor-click');});document.addEventListener('mouseup',function(){document.body.classList.remove('cursor-click');});window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';},{passive:true});(function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();function mode(m,t){document.body.classList.remove('cursor-hover','cursor-view','cursor-text');if(m)document.body.classList.add('cursor-'+m);if(lbl)lbl.textContent=t||'';}document.querySelectorAll('a,button,[role="button"]').forEach(function(el){el.addEventListener('mouseenter',function(){mode('hover','');});el.addEventListener('mouseleave',function(){mode('','');});});document.querySelectorAll('input,textarea,select').forEach(function(el){el.addEventListener('mouseenter',function(){mode('text','');});el.addEventListener('mouseleave',function(){mode('','');});});document.querySelectorAll('.pf-card-wrap').forEach(function(el){el.addEventListener('mouseenter',function(){mode('view','VIEW');});el.addEventListener('mouseleave',function(){mode('','');});});document.querySelectorAll('.btn-primary,.btn-orange,.cta-btn-white,.cta-btn-orange,.btn-nav-start').forEach(function(btn){btn.addEventListener('mousemove',function(e){var r=btn.getBoundingClientRect();btn.style.transform='translate('+(e.clientX-r.left-r.width/2)*.28+'px,'+(e.clientY-r.top-r.height/2)*.28+'px)';});btn.addEventListener('mouseleave',function(){btn.style.transform='';});});})();

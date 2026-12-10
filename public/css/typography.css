@@ -1,0 +1,73 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   NeurowexTech — site-wide typography
+   One clean, professional sans-serif (Roboto) across every page, the way large
+   commerce sites keep their UI consistent. Injected into every HTML page by
+   app.js after the page's own <style>, so it wins without editing each view.
+   Code blocks and icon fonts are deliberately left alone.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --nw-font: 'Roboto', 'Helvetica Neue', Arial, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nw-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Every font variable the views use points at the one family */
+  --font-body: var(--nw-font);
+  --font-display: var(--nw-font);
+  --font-head: var(--nw-font);
+  --font-heading: var(--nw-font);
+  --font-sans: var(--nw-font);
+  --font-serif: var(--nw-font);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--nw-font) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Override per-page families (DM Sans, Plus Jakarta Sans, Instrument Serif, Fraunces,
+   Inter …) including inline style="font-family:…". Icons, code and the enquiry
+   modal's own reset are excluded. */
+body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not(.fal):not(.fad):not([class^="fa-"]):not([class*=" fa-"]):not([class*="icon"]):not(code):not(pre):not(pre *):not(kbd):not(samp):not(.material-icons) {
+  font-family: var(--nw-font) !important;
+}
+
+code, pre, kbd, samp {
+  font-family: var(--nw-mono) !important;
+}
+
+/* Roboto reads best with firm heading weights and tight tracking.
+   (The old display serif was light; at the same weight Roboto looks thin.) */
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+h4, h5, h6 { font-weight: 600; }
+
+/* Accent words that used the italic serif stay distinct, but upright & bold */
+h1 em, h2 em, h3 em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+button, .btn, [class*="btn-"], input[type="submit"] {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+input, select, textarea, button { font-family: var(--nw-font) !important; }
+
+/* Prices and figures line up neatly in cards and tables */
+[class*="price"], [class*="amount"], [class*="stat-num"], td { font-variant-numeric: tabular-nums; }
+
+/* ── Mobile declutter ─────────────────────────────────────────────────────────
+   On phones the fixed social strip sits on top of page content next to the chat
+   and WhatsApp bubbles. The same links are in every page's footer, so hide it. */
+@media (max-width: 768px) {
+  #soc-sidebar { display: none !important; }
+}

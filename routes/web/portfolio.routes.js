@@ -24,6 +24,17 @@ const PROJECT_META = {
     'dashboardui':  { image_url: '/images/dashboard ui.jpg' },
 };
 
+// The DB holds a few duplicate showcase rows (e.g. ShopEase twice) — show each project once.
+function uniqueByName(rows) {
+    const seen = new Set();
+    return rows.filter(p => {
+        const key = (p.name || '').toLowerCase().trim();
+        if (!key || seen.has(key)) return !key;
+        seen.add(key);
+        return true;
+    });
+}
+
 function enrichProject(p) {
     const meta = PROJECT_META[(p.name || '').toLowerCase().trim()] || {};
     return {
@@ -37,7 +48,7 @@ function enrichProject(p) {
 router.get('/portfolio', async (req, res) => {
     try {
         const r = await db.query('SELECT * FROM projects ORDER BY featured DESC, created_at DESC');
-        const projects = r.rows.map(enrichProject);
+        const projects = uniqueByName(r.rows).map(enrichProject);
         return res.render('portfolio', { title: 'Portfolio – NeurowexTech', projects });
     } catch (err) {
         console.error('[portfolio] list error:', err.message);

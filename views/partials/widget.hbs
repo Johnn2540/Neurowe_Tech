@@ -1,6 +1,9 @@
-{{!-- NeurowexTech AI Chat Widget
-     Included once in views/layouts/main.hbs, just before </body>.
-     The script fetches /api/widget-data lazily (on first open) for live DB content,
-     and falls back to built-in data automatically if the endpoint is unavailable.
+{{!-- Site-wide scripts — included once on every page, just before </body>.
+     • widget.js  — NeurowexTech AI chat widget (fetches /api/widget-data lazily
+                    on first open, falls back to built-in data).
+     • enquire.js — enquiry / enrolment request modal (in-site + WhatsApp).
+                    Any element with data-enquire="course|kids|service|general"
+                    opens it; JS can call NWEnquire.open({...}).
 --}}
+<script src="/js/enquire.js" defer></script>
 <script src="/js/widget.js" defer></script>

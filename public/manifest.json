@@ -1,7 +1,7 @@
 {
   "name": "NeurowexTech — Nairobi's Digital Agency",
   "short_name": "NeurowexTech",
-  "description": "Web development, AI solutions, mobile apps, cybersecurity & digital training from Nairobi, Kenya. 500+ projects delivered globally.",
+  "description": "Web development, AI solutions, mobile apps, and digital training from NeurowexTech in Nairobi, Kenya.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
@@ -55,7 +55,7 @@
       "name": "Our Portfolio",
       "short_name": "Portfolio",
       "url": "/portfolio",
-      "description": "Browse 500+ projects delivered by NeurowexTech"
+      "description": "Browse selected projects from NeurowexTech"
     }
   ],
   "screenshots": [

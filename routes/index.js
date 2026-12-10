@@ -24,6 +24,7 @@ const instructorApi = require('./api/instructor.api');
 const uploadApi    = require('./api/upload.api');
 const publicApi    = require('./api/public.api');
 const mpesaApi     = require('./api/mpesa.api');
+const enquiryApi   = require('./api/enquiry.api');
 
 const router = Router();
 
@@ -41,6 +42,7 @@ router.use('/api/kids',       kidsApi);
 router.use('/api/user',       userApi);
 router.use('/api/admin',      adminApi);
 router.use('/api/contacts',   contactsApi);
+router.use('/api/enquiry',    enquiryApi);       // site enquiries / enrolment requests (no payment gateway)
 router.use('/api',            coursesApi);      // /api/enroll, /api/lesson/*, /api/learn/*, /api/courses/*
 router.use('/api/instructor', instructorApi);
 router.use('/api/upload',     uploadApi);

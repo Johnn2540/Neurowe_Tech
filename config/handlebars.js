@@ -101,6 +101,14 @@ function registerHelpers() {
     hbs.registerHelper('gte', (a, b) => a >= b);
     hbs.registerHelper('lte', (a, b) => a <= b);
     hbs.registerHelper('add', (a, b) => Number(a) + Number(b));
+    // 15000.00 → "15,000"  (pg returns NUMERIC as a string)
+    hbs.registerHelper('money', v => {
+        const n = Number(String(v ?? '').replace(/[^\d.-]/g, ''));
+        return Number.isFinite(n) ? Math.round(n).toLocaleString('en-KE') : (v ?? '');
+    });
+    hbs.registerHelper('concat', (...args) => args.slice(0, -1).map(a => a ?? '').join(''));
+    hbs.registerHelper('encode', v => encodeURIComponent(String(v ?? '')));
+    hbs.registerHelper('isPaid', v => Number(String(v ?? '').replace(/[^\d.-]/g, '')) > 0);
     hbs.registerHelper('sub', (a, b) => Number(a) - Number(b));
 }
 

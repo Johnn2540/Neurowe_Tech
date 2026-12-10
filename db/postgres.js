@@ -31,6 +31,14 @@ pool.on('error', (err) => {
     console.error('[DB] unexpected pool client error:', err.message);
 });
 
+// pool.on('error') only covers IDLE clients. If Neon drops the socket while a
+// client is checked out, pg emits 'error' on that client — with no listener,
+// Node treats it as unhandled and the whole process crashes. The query itself
+// still rejects (and is retried below), so logging here is enough.
+pool.on('connect', (client) => {
+    client.on('error', (err) => console.error('[DB] active client error:', err.message));
+});
+
 // ─── Keepalive ping ────────────────────────────────────────────────────────────
 // Neon free tier pauses after ~5 min of inactivity and tears down TCP connections.
 // Ping every 4 min to keep it awake. Skipped on Vercel (serverless — no long process).
@@ -141,7 +149,8 @@ async function query(text, params, timeout = 30_000) {
             return res;
 
         } catch (err) {
-            try { client?.release(); } catch (_) {}
+            // Passing the error destroys a broken connection instead of returning it to the pool.
+            try { client?.release(isRetryable(err) ? err : undefined); } catch (_) {}
 
             if (retries > 0 && isRetryable(err)) {
                 console.log(`🔄 Query retry (${retries} left) — ${err.message}: ${text.slice(0, 80)}`);
@@ -164,12 +173,13 @@ async function transaction(callback) {
         await client.query('BEGIN');
         const result = await callback(client);
         await client.query('COMMIT');
+        client.release();
         return result;
     } catch (err) {
-        await client.query('ROLLBACK');
+        // A dead connection can't roll back; don't let that mask the original error.
+        await client.query('ROLLBACK').catch(() => {});
+        client.release(isRetryable(err) ? err : undefined);
         throw err;
-    } finally {
-        client.release();
     }
 }
 

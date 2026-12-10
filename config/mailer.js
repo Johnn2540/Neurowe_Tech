@@ -96,4 +96,43 @@ async function sendVerificationEmail(toEmail, verifyLink, username) {
     return true;
 }
 
-module.exports = { sendResetEmail, sendVerificationEmail };
+const escHtml = s => String(s ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Internal alert to the team when a visitor sends an enquiry / enrolment request
+// from the site. Returns false (never throws) when SMTP is not configured.
+async function sendEnquiryAlert(e) {
+    const transporter = createTransporter();
+    if (!transporter) return false;
+    const to = process.env.ENQUIRY_ALERT_TO || process.env.SMTP_USER;
+    const waDigits = String(e.phone || '').replace(/\D/g, '').replace(/^0/, '254');
+    const rows = [
+        ['Reference', e.reference],
+        ['Type',     e.kind],
+        ['Item',     e.item],
+        ['Price',    e.price],
+        ['Name',     e.name],
+        ...(e.details || []),
+        ['Phone',    e.phone],
+        ['Email',    e.email],
+        ['Account',  e.accountLabel],
+        ['Page',     e.page],
+    ].filter(([, v]) => v);
+    await transporter.sendMail({
+        from:    process.env.SMTP_FROM || `"NeurowexTech" <${process.env.SMTP_USER}>`,
+        to,
+        replyTo: e.email || undefined,
+        subject: `${e.reference ? `[${e.reference}] ` : ''}New ${e.kind || 'enquiry'}: ${e.item || e.name}`,
+        text:    rows.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\n${e.message}\n\nReply on WhatsApp: https://wa.me/${waDigits}`,
+        html:    `<div style="font-family:Segoe UI,Arial,sans-serif;max-width:560px">
+<h2 style="color:#1c2b4a;margin:0 0 12px">New ${escHtml(e.kind || 'enquiry')}</h2>
+<table cellpadding="6" style="border-collapse:collapse;font-size:14px">${rows.map(([k, v]) =>
+    `<tr><td style="color:#64748b">${escHtml(k)}</td><td><strong>${escHtml(v)}</strong></td></tr>`).join('')}</table>
+<p style="white-space:pre-wrap;background:#f8fafc;border-radius:8px;padding:12px;font-size:14px">${escHtml(e.message)}</p>
+${waDigits ? `<p><a href="https://wa.me/${waDigits}" style="background:#25D366;color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none;font-weight:700">Reply on WhatsApp</a></p>` : ''}
+<p style="color:#94a3b8;font-size:12px">Also saved under Contacts in the admin dashboard.</p></div>`,
+    });
+    return true;
+}
+
+module.exports = { sendResetEmail, sendVerificationEmail, sendEnquiryAlert };
