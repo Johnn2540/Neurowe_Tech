@@ -702,7 +702,7 @@ textarea.adm-input{resize:vertical}
   <div class="pg-head">
     <div>
       <div class="section-tag">Live Overview</div>
-      <h2>Welcome back, <span class="g-orange">{{userName}}</span> 👋</h2>
+      <h2>Welcome back, <span class="g-orange">{{userName}}</span></h2>
       <div class="sub">Real-time metrics from your NeurowexTech platform</div>
     </div>
     <button class="btn-adm" onclick="openModal('modal-add-user')"><i class="fas fa-user-plus"></i> Add User</button>
@@ -1252,7 +1252,7 @@ textarea.adm-input{resize:vertical}
       <div class="cm-panel" id="cm-panel-3">
         <div class="cm-toggles-grid">
           <label class="cm-toggle-row"><div class="cm-toggle-info"><span class="cm-toggle-title">Published</span><span class="cm-toggle-sub">Visible to all students on learn page</span></div><label class="adm-toggle"><input type="checkbox" id="coursePublished" checked><span class="adm-track"></span></label></label>
-          <label class="cm-toggle-row"><div class="cm-toggle-info"><span class="cm-toggle-title">Bestseller Badge</span><span class="cm-toggle-sub">Show 🏆 Bestseller tag on course card</span></div><label class="adm-toggle"><input type="checkbox" id="courseBestseller"><span class="adm-track"></span></label></label>
+          <label class="cm-toggle-row"><div class="cm-toggle-info"><span class="cm-toggle-title">Bestseller Badge</span><span class="cm-toggle-sub">Show <i class="fa-solid fa-trophy nw-ico" aria-hidden="true"></i> Bestseller tag on course card</span></div><label class="adm-toggle"><input type="checkbox" id="courseBestseller"><span class="adm-track"></span></label></label>
           <label class="cm-toggle-row"><div class="cm-toggle-info"><span class="cm-toggle-title">Featured</span><span class="cm-toggle-sub">Pin to top of course listings</span></div><label class="adm-toggle"><input type="checkbox" id="courseFeatured"><span class="adm-track"></span></label></label>
         </div>
         <div class="cm-summary">
@@ -1593,7 +1593,7 @@ async function toggleRole(id,role){const ep=role==='admin'?'/api/admin/remove-ad
 async function promoteUserById(id,name){
   if(!confirm(`Promote "${name}" to instructor?`))return;
   const r=await api('/api/admin/make-instructor',{method:'POST',body:JSON.stringify({userId:id})});
-  if(r?.success){toast(`${name} is now an instructor! 🎓`);_courseCache=null;loadUsers();loadInstructors();}
+  if(r?.success){toast(`${name} is now an instructor!`);_courseCache=null;loadUsers();loadInstructors();}
 }
 
 /* ────────────────────────────────────
@@ -1827,7 +1827,7 @@ async function createCourse(){
   const url=_cmEditId?`/api/learn/courses/${_cmEditId}`:'/api/learn/courses',method=_cmEditId?'PUT':'POST';
   const r=await api(url,{method,body:JSON.stringify(payload)});
   btn.disabled=false;btn.innerHTML=orig;
-  if(r?.success){toast(_cmEditId?'Course updated!':'Course published! 🎓');closeCourseModal();loadCourses();}
+  if(r?.success){toast(_cmEditId?'Course updated!':'Course published!');closeCourseModal();loadCourses();}
 }
 async function deleteCourse(id,title){if(!confirm(`Delete "${title||'this course'}"? Enrollments will also be removed.`))return;const r=await api(`/api/learn/courses/${id}`,{method:'DELETE'});if(r?.success){toast('Course deleted');loadCourses();}}
 
@@ -2101,7 +2101,7 @@ async function confirmPromote(){
   btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Promoting…';
   const r=await api('/api/admin/make-instructor',{method:'POST',body:JSON.stringify({userId:_promoteSelectedId})});
   btn.innerHTML=orig;
-  if(r?.success){toast(`${_promoteSelectedName} is now an instructor! 🎓`);closeModal('modal-promote-instructor');_courseCache=null;loadInstructors();}
+  if(r?.success){toast(`${_promoteSelectedName} is now an instructor!`);closeModal('modal-promote-instructor');_courseCache=null;loadInstructors();}
   else btn.disabled=false;
 }
 
@@ -2187,7 +2187,7 @@ async function quickPromoteFromApp(appId,name){
   if(!match){toast(`No registered user found matching "${name}". Ask them to sign up first.`,'error');return;}
   if(!confirm(`Promote "${match.username}" to instructor?`))return;
   const r=await api('/api/admin/make-instructor',{method:'POST',body:JSON.stringify({userId:match.id})});
-  if(r?.success){toast(`${match.username} is now an instructor! 🎓`);_courseCache=null;loadInstructors();loadInstructorApps();}
+  if(r?.success){toast(`${match.username} is now an instructor!`);_courseCache=null;loadInstructors();loadInstructorApps();}
 }
 
 async function approveApp(id){const r=await api(`/api/contacts/${id}/replied`,{method:'PATCH'});if(r?.success){toast('Application approved ✓');loadInstructorApps();}}

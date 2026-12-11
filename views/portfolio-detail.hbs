@@ -416,18 +416,18 @@ footer{background:#050c1e;color:rgba(255,255,255,.55);font-size:.84rem}
           <img src="{{project.image_url}}" alt="{{project.name}} screenshot" loading="lazy"
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div class="img-fallback">
-            {{#if (eq project.category "Web App")}}🌐{{/if}}
-            {{#if (eq project.category "Mobile App")}}📱{{/if}}
-            {{#if (eq project.category "E-commerce")}}🛒{{/if}}
-            {{#if (eq project.category "Healthcare")}}🏥{{/if}}
+            {{#if (eq project.category "Web App")}}{{/if}}
+            {{#if (eq project.category "Mobile App")}}{{/if}}
+            {{#if (eq project.category "E-commerce")}}{{/if}}
+            {{#if (eq project.category "Healthcare")}}{{/if}}
           </div>
           {{else}}
           <div class="img-fallback" style="display:flex">
-            {{#if (eq project.category "Web App")}}🌐{{/if}}
-            {{#if (eq project.category "Mobile App")}}📱{{/if}}
-            {{#if (eq project.category "E-commerce")}}🛒{{/if}}
-            {{#if (eq project.category "Healthcare")}}🏥{{/if}}
-            {{#unless project.category}}💡{{/unless}}
+            {{#if (eq project.category "Web App")}}{{/if}}
+            {{#if (eq project.category "Mobile App")}}{{/if}}
+            {{#if (eq project.category "E-commerce")}}{{/if}}
+            {{#if (eq project.category "Healthcare")}}{{/if}}
+            {{#unless project.category}}{{/unless}}
           </div>
           {{/if}}
         </div>
@@ -566,7 +566,7 @@ footer{background:#050c1e;color:rgba(255,255,255,.55);font-size:.84rem}
             <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
             <li><a href="/portfolio"><i class="fas fa-briefcase"></i> Portfolio</a></li>
             <li><a href="/contact"><i class="fas fa-envelope"></i> Contact</a></li>
-            <li><a href="/learn" class="academy-link"><i class="fas fa-graduation-cap"></i> Academy 🎓</a></li>
+            <li><a href="/learn" class="academy-link"><i class="fas fa-graduation-cap"></i> Academy</a></li>
             <li><a href="/blog"><i class="fas fa-rss"></i> Blog</a></li>
             <li><a href="/about"><i class="fas fa-info-circle"></i> About Us</a></li>
           </ul>
@@ -586,7 +586,7 @@ footer{background:#050c1e;color:rgba(255,255,255,.55);font-size:.84rem}
           <div class="footer-col-title">Contact</div>
           <div class="footer-contact-item"><div class="fci-icon"><i class="fas fa-envelope"></i></div><div class="fci-text"><span class="fci-label">Email</span><span class="fci-val"><a href="mailto:techneurowex@gmail.com">techneurowex@gmail.com</a></span></div></div>
           <div class="footer-contact-item"><div class="fci-icon"><i class="fas fa-phone-alt"></i></div><div class="fci-text"><span class="fci-label">Phone</span><span class="fci-val"><a href="tel:+254769329340">+254 769 329 340</a></span></div></div>
-          <div class="footer-contact-item"><div class="fci-icon"><i class="fas fa-map-marker-alt"></i></div><div class="fci-text"><span class="fci-label">Location</span><span class="fci-val">Nairobi, Kenya 🇰🇪</span></div></div>
+          <div class="footer-contact-item"><div class="fci-icon"><i class="fas fa-map-marker-alt"></i></div><div class="fci-text"><span class="fci-label">Location</span><span class="fci-val">Nairobi, Kenya</span></div></div>
           <div class="footer-hours"><span class="hours-dot"></span> Mon – Fri · 9 am – 6 pm EAT</div>
         </div>
       </div>

@@ -144,7 +144,7 @@ button,input{font-family:'Plus Jakarta Sans',sans-serif}
     <ul class="nav-links">
       <li><a href="/">Home</a></li>
       <li><a href="/learn">Academy</a></li>
-      <li><a href="/kids-academy" class="kids-link cur">🎮 Kids</a></li>
+      <li><a href="/kids-academy" class="kids-link cur"><i class="fa-solid fa-gamepad nw-ico" aria-hidden="true"></i> Kids</a></li>
     </ul>
     <div class="nav-spacer"></div>
     <a href="/kids-academy" class="nav-btn kids"><i class="fas fa-graduation-cap"></i> Browse Courses</a>
@@ -155,7 +155,7 @@ button,input{font-family:'Plus Jakarta Sans',sans-serif}
 <section class="page-header">
   <div class="container">
     <div class="ph-inner">
-      <div class="ph-kicker">👨‍👩‍👧 Parent Dashboard</div>
+      <div class="ph-kicker"><i class="fa-solid fa-user nw-ico" aria-hidden="true"></i> Parent Dashboard</div>
       <h1>My <em>Kids' Learning</em></h1>
       <p class="ph-sub">Manage your children's profiles, track their progress, and enrol them in new courses.</p>
       <div class="ph-stats">
@@ -237,7 +237,7 @@ button,input{font-family:'Plus Jakarta Sans',sans-serif}
             {{#each enrollments}}
             <div class="enrol-card">
               <div class="ec-course-title">{{title}}</div>
-              <div class="ec-instr"><i class="fas fa-user-tie" style="color:var(--kp)"></i> {{instructor_name}}</div>
+              <div class="ec-instr"><i class="fas fa-user-tie" style="color:var(--kp)"></i> <span class="nw-cap">{{instructor_name}}</span></div>
               <div class="ec-prog-row">
                 <div class="ec-prog-bar-wrap"><div class="ec-prog-fill" style="width:{{progress}}%"></div></div>
                 <span class="ec-prog-pct">{{progress}}%</span>
@@ -259,7 +259,7 @@ button,input{font-family:'Plus Jakarta Sans',sans-serif}
     </div>
     {{else}}
     <div class="no-children-empty" id="emptyState">
-      <div class="ne-icon">🧒</div>
+      <div class="ne-icon"><i class="fa-solid fa-child nw-ico" aria-hidden="true"></i></div>
       <h3>No children added yet</h3>
       <p>Add a child profile above, then browse the Kids Academy to enrol them in courses!</p>
     </div>
@@ -366,7 +366,7 @@ function deleteChild(id, name) {
         var wrap = document.querySelector('.children-wrap');
         var empty = document.createElement('div');
         empty.className = 'no-children-empty'; empty.id = 'emptyState';
-        empty.innerHTML = '<div class="ne-icon">🧒</div><h3>No children added yet</h3><p>Add a child profile above, then browse Kids Academy to get started!</p>';
+        empty.innerHTML = '<div class="ne-icon"><i class="fa-solid fa-child nw-ico" aria-hidden="true"></i></div><h3>No children added yet</h3><p>Add a child profile above, then browse Kids Academy to get started!</p>';
         wrap.appendChild(empty);
       }
     } else { toast(d.message || 'Could not remove child', 'error'); }

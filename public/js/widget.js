@@ -92,32 +92,32 @@
 
   // ─── Live notification messages ──────────────────────────────────────────────
   var LIVE_NOTIFS = [
-    { icon: '🕐', text: 'Talk with us about your project goals' },
-    { icon: '✅', text: 'Websites and apps for growing businesses' },
-    { icon: '⚡', text: 'Get a project quote based on your scope' },
-    { icon: '📱', text: 'Free consultation — book yours today' },
-    { icon: '🌍', text: 'Based in Nairobi, Kenya' },
-    { icon: '⭐', text: 'Explore the projects in our portfolio' },
-    { icon: '🚀', text: 'Plan, build, and launch your digital product' },
-    { icon: '💬', text: 'Send us a message to get started' },
-    { icon: '🎓', text: 'Free courses — start learning today' },
-    { icon: '🔒', text: 'Secure, fast & SEO-optimised websites' },
-    { icon: '📈', text: 'Sites that rank on Google — built-in SEO' },
-    { icon: '💳', text: 'Ask us about payment options for your project' },
-    { icon: '🏆', text: 'Web, mobile, e-commerce, AI, and design services' },
-    { icon: '🎁', text: 'Student & startup discounts available' },
-    { icon: '🤝', text: 'Post-launch support in every package' },
+    { icon: 'clock', text: 'Talk with us about your project goals' },
+    { icon: 'circle-check', text: 'Websites and apps for growing businesses' },
+    { icon: 'bolt', text: 'Get a project quote based on your scope' },
+    { icon: 'mobile-screen-button', text: 'Free consultation — book yours today' },
+    { icon: 'earth-africa', text: 'Based in Nairobi, Kenya' },
+    { icon: 'star', text: 'Explore the projects in our portfolio' },
+    { icon: 'rocket', text: 'Plan, build, and launch your digital product' },
+    { icon: 'comments', text: 'Send us a message to get started' },
+    { icon: 'graduation-cap', text: 'Free courses — start learning today' },
+    { icon: 'lock', text: 'Secure, fast & SEO-optimised websites' },
+    { icon: 'chart-line', text: 'Sites that rank on Google — built-in SEO' },
+    { icon: 'credit-card', text: 'Ask us about payment options for your project' },
+    { icon: 'trophy', text: 'Web, mobile, e-commerce, AI, and design services' },
+    { icon: 'gift', text: 'Student & startup discounts available' },
+    { icon: 'handshake', text: 'Post-launch support in every package' },
   ];
 
   var TEASER_MSGS = [
-    '👋 ' + timeGreeting() + '! Tell us what you want to build and we can help scope it.',
-    '🎓 Free Academy courses available — explore them now!',
-    '⚡ Need a website or app? Tell us about your project.',
-    '💬 Our team is online right now — how can we help?',
-    '🌍 Based in Nairobi and available to discuss remote projects.',
-    '🔒 Secure, SEO-optimised websites — built for results!',
-    '📈 Ask for a project quote based on your requirements.',
-    '🕐 Message us to discuss your project and support needs.',
+    '' + timeGreeting() + '! Tell us what you want to build and we can help scope it.',
+    'Free Academy courses available — explore them now!',
+    'Need a website or app? Tell us about your project.',
+    'Our team is online right now — how can we help?',
+    'Based in Nairobi and available to discuss remote projects.',
+    'Secure, SEO-optimised websites — built for results!',
+    'Ask for a project quote based on your requirements.',
+    'Message us to discuss your project and support needs.',
   ];
 
   // ─── Intent detection ────────────────────────────────────────────────────────
@@ -216,32 +216,32 @@
 
   // ─── Context-aware follow-up chips ───────────────────────────────────────────
   var FOLLOWUPS = {
-    services:     ['💰 Pricing',          '⏱️ Timeline',          '📬 Get a quote'],
-    pricing:      ['📞 WhatsApp us',      '⏱️ How long?',         '💳 Payment options'],
-    courses:      ['🎓 Free courses?',    '📜 Certificates?',     '🔗 Browse /learn'],
-    contact:      ['💬 WhatsApp now',     '📧 Send email',        '📋 Contact form'],
-    team:         ['👨‍💼 Our founder',    '🛠️ Our services',      '📂 Portfolio'],
-    web:          ['💰 Basic site cost?', '⏱️ Timeline',          '🛒 E-commerce?'],
-    mobile:       ['💰 App pricing',      '⏱️ How long?',         '📱 Cross-platform?'],
-    ecommerce:    ['💳 M-Pesa support?',  '💰 Pricing',           '⏱️ Timeline'],
-    marketing:    ['📈 SEO details',      '💰 Pricing',           '📬 Get a quote'],
-    timeline:     ['💰 Pricing',          '📬 Get a quote',       '📞 WhatsApp us'],
-    support:      ['💰 Pricing',          '📬 Contact us',        '🛠️ Services'],
-    payment:      ['💰 Packages',         '📬 Get a quote',       '📞 WhatsApp us'],
-    discount:     ['📬 Ask for a deal',   '🎓 Free courses',      '💰 Pricing'],
-    testimonials: ['📂 Portfolio',        '🛠️ Our services',      '📬 Get a quote'],
-    urgent:       ['📞 WhatsApp now',     '📧 Email us',          '📋 Contact form'],
-    ai:           ['💰 AI pricing',       '⏱️ Timeline',          '📬 Get a quote'],
-    graphic:      ['💰 Graphic pricing',  '📂 Our portfolio',     '📬 Get a quote'],
-    location:     ['🌍 International?',   '📞 WhatsApp us',       '📬 Contact form'],
-    portfolio:    ['🛠️ Our services',     '💰 Pricing',           '📬 Get a quote'],
-    compare:      ['🚀 Get started',      '📬 Get a quote',       '📞 WhatsApp us'],
-    getstarted:   ['💬 WhatsApp now',     '📬 Fill contact form', '💰 Pricing'],
-    seo:          ['📈 SEO pricing',      '⏱️ Timeline',          '📬 Get a quote'],
+    services:     ['Pricing',          'Timeline',          'Get a quote'],
+    pricing:      ['WhatsApp us',      'How long?',         'Payment options'],
+    courses:      ['Free courses?',    'Certificates?',     'Browse /learn'],
+    contact:      ['WhatsApp now',     'Send email',        'Contact form'],
+    team:         ['Our founder',    'Our services',      'Portfolio'],
+    web:          ['Basic site cost?', 'Timeline',          'E-commerce?'],
+    mobile:       ['App pricing',      'How long?',         'Cross-platform?'],
+    ecommerce:    ['M-Pesa support?',  'Pricing',           'Timeline'],
+    marketing:    ['SEO details',      'Pricing',           'Get a quote'],
+    timeline:     ['Pricing',          'Get a quote',       'WhatsApp us'],
+    support:      ['Pricing',          'Contact us',        'Services'],
+    payment:      ['Packages',         'Get a quote',       'WhatsApp us'],
+    discount:     ['Ask for a deal',   'Free courses',      'Pricing'],
+    testimonials: ['Portfolio',        'Our services',      'Get a quote'],
+    urgent:       ['WhatsApp now',     'Email us',          'Contact form'],
+    ai:           ['AI pricing',       'Timeline',          'Get a quote'],
+    graphic:      ['Graphic pricing',  'Our portfolio',     'Get a quote'],
+    location:     ['International?',   'WhatsApp us',       'Contact form'],
+    portfolio:    ['Our services',     'Pricing',           'Get a quote'],
+    compare:      ['Get started',      'Get a quote',       'WhatsApp us'],
+    getstarted:   ['WhatsApp now',     'Fill contact form', 'Pricing'],
+    seo:          ['SEO pricing',      'Timeline',          'Get a quote'],
   };
 
   function getFollowups(intent) {
-    return FOLLOWUPS[intent] || ['🛠️ Services', '💰 Pricing', '📬 Contact'];
+    return FOLLOWUPS[intent] || ['Services', 'Pricing', 'Contact'];
   }
 
   // ─── Answer builder ──────────────────────────────────────────────────────────
@@ -257,9 +257,9 @@
     if (intent === 'services' || intent === 'web' || intent === 'mobile' || intent === 'ecommerce' || intent === 'marketing' || intent === 'ai' || intent === 'graphic') {
       var matchedSvcs = searchServices(q, d.services);
       if (matchedSvcs.length && matchedSvcs.length < (d.services || []).length) {
-        var out = '🛠️ **Relevant service' + (matchedSvcs.length > 1 ? 's' : '') + ':**\n\n';
+        var out = '**Relevant service' + (matchedSvcs.length > 1 ? 's' : '') + ':**\n\n';
         matchedSvcs.forEach(function (s) {
-          out += '🔹 **' + s.name + '**';
+          out += '**' + s.name + '**';
           if (s.price) out += ' — ' + s.price;
           out += '\n' + (s.description ? '   ' + s.description + '\n' : '');
         });
@@ -272,9 +272,9 @@
     if (intent === 'courses') {
       var matchedCs = searchCourses(q, d.courses);
       if (matchedCs.length && matchedCs.length < (d.courses || []).length) {
-        var out = '🎓 **Matching course' + (matchedCs.length > 1 ? 's' : '') + ':**\n\n';
+        var out = '**Matching course' + (matchedCs.length > 1 ? 's' : '') + ':**\n\n';
         matchedCs.forEach(function (c) {
-          out += '📚 **' + c.title + '**';
+          out += '**' + c.title + '**';
           if (c.category) out += ' *(' + c.category + ')*';
           if (c.level) out += ' — ' + c.level;
           if (c.price) out += ' · ' + c.price;
@@ -291,12 +291,12 @@
       case 'greet': {
         var pg = pageCtx();
         var contextLine = '';
-        if (pg === 'academy')   contextLine = '\n\nI see you\'re exploring our **Academy** — I can help you find the right course! 🎓';
-        if (pg === 'services')  contextLine = '\n\nI see you\'re checking out our **services** — I can answer any pricing or timeline questions! 🛠️';
-        if (pg === 'contact')   contextLine = '\n\nReady to get in touch? I can help you before you send that message! 📬';
-        if (pg === 'portfolio') contextLine = '\n\nBrowsing our **portfolio**? I can tell you more about any of our projects! 📂';
-        txt = timeGreeting() + '! 👋 Great to have you here.\n\n' +
-              'I\'m the NeurowexTech support assistant — happy to help with anything!\n\n• **Pricing & services** — websites start at just KSh 13,000\n• **Academy** — find a course that works for you\n• **Our team** — based right here in Kenya 🇰🇪\n• **Get in touch** — we\'re always a message away' +
+        if (pg === 'academy')   contextLine = '\n\nI see you\'re exploring our **Academy** — I can help you find the right course!';
+        if (pg === 'services')  contextLine = '\n\nI see you\'re checking out our **services** — I can answer any pricing or timeline questions!';
+        if (pg === 'contact')   contextLine = '\n\nReady to get in touch? I can help you before you send that message!';
+        if (pg === 'portfolio') contextLine = '\n\nBrowsing our **portfolio**? I can tell you more about any of our projects!';
+        txt = timeGreeting() + '! Great to have you here.\n\n' +
+              'I\'m the NeurowexTech support assistant — happy to help with anything!\n\n• **Pricing & services** — websites start at just KSh 13,000\n• **Academy** — find a course that works for you\n• **Our team** — based right here in Kenya\n• **Get in touch** — we\'re always a message away' +
               contextLine + '\n\nWhat\'s on your mind?';
         return { text: txt, intent: intent };
       }
@@ -304,9 +304,9 @@
       case 'services': {
         var svcs = d.services || [];
         if (!svcs.length) return { text: 'We cover a lot of ground — web apps, mobile apps, e-commerce stores, graphic design, digital marketing, and AI solutions. Prices start from as low as KSh 13,000!\n\n[See all our services →](/services) | [Get a free quote →](/contact)', intent: intent };
-        var out = '🛠️ **Our Services:**\n\n';
+        var out = '**Our Services:**\n\n';
         svcs.forEach(function (s) {
-          out += '🔹 **' + s.name + '**';
+          out += '**' + s.name + '**';
           if (s.price) out += ' — ' + s.price;
           out += '\n' + (s.description ? '   ' + s.description + '\n' : '');
         });
@@ -316,24 +316,24 @@
 
       case 'pricing': {
         var plans = d.pricing || [];
-        if (!plans.length) return { text: '💰 Good news — we keep our prices accessible! A basic website starts at just **KSh 13,000**. [Chat with us →](/contact) and we\'ll put together a quote that fits your budget.', intent: intent };
-        var out = '💰 **Our Pricing:**\n\n';
+        if (!plans.length) return { text: 'Good news — we keep our prices accessible! A basic website starts at just **KSh 13,000**. [Chat with us →](/contact) and we\'ll put together a quote that fits your budget.', intent: intent };
+        var out = '**Our Pricing:**\n\n';
         plans.forEach(function (p) {
           var price = p.price || p.base_price || 'Custom';
           out += '**' + p.name + '** — ' + price + '\n';
           safeFeatures(p.features).slice(0, 5).forEach(function (f) { out += '  ✓ ' + f + '\n'; });
           out += '\n';
         });
-        out += '💳 Pay 50% upfront, 50% on delivery · M-Pesa, bank, PayPal accepted\n\n[Full pricing →](/services#pricing) | [Get a quote →](/contact)';
+        out += 'Pay 50% upfront, 50% on delivery · M-Pesa, bank, PayPal accepted\n\n[Full pricing →](/services#pricing) | [Get a quote →](/contact)';
         return { text: out, intent: intent };
       }
 
       case 'courses': {
         var cs = d.courses || [];
-        if (!cs.length) return { text: '🎓 We\'ve got courses on web development, mobile apps, design, digital marketing and more — and yes, some of them are completely free! Whether you\'re just starting out or leveling up, there\'s something for you.\n\n[Browse all courses →](/learn) | [Create a free account →](/sign_up)', intent: intent };
-        var out = '🎓 **NeurowexTech Academy:**\n\n';
+        if (!cs.length) return { text: 'We\'ve got courses on web development, mobile apps, design, digital marketing and more — and yes, some of them are completely free! Whether you\'re just starting out or leveling up, there\'s something for you.\n\n[Browse all courses →](/learn) | [Create a free account →](/sign_up)', intent: intent };
+        var out = '**NeurowexTech Academy:**\n\n';
         cs.slice(0, 8).forEach(function (c) {
-          out += '📚 **' + c.title + '**';
+          out += '**' + c.title + '**';
           if (c.category) out += ' *(' + c.category + ')*';
           if (c.level) out += ' — ' + c.level;
           if (c.price) out += ' · *' + c.price + '*';
@@ -346,17 +346,17 @@
 
       case 'contact': {
         var c = d.contact || {};
-        var out = '📬 **Contact NeurowexTech:**\n\n';
-        if (c.phone)    out += '📞 **Phone:** ' + c.phone + '\n';
-        if (c.whatsapp) out += '💬 **WhatsApp:** [Chat now](https://wa.me/' + c.whatsapp.replace(/\D/g,'') + ')\n';
-        if (c.email)    out += '📧 **Email:** ' + c.email + '\n';
-        out += '\n🕐 We\'re pretty quick — we usually reply **within 2 hours** during business hours!\n\n[Fill the contact form →](/contact)';
+        var out = '**Contact NeurowexTech:**\n\n';
+        if (c.phone)    out += '**Phone:** ' + c.phone + '\n';
+        if (c.whatsapp) out += '**WhatsApp:** [Chat now](https://wa.me/' + c.whatsapp.replace(/\D/g,'') + ')\n';
+        if (c.email)    out += '**Email:** ' + c.email + '\n';
+        out += '\nWe\'re pretty quick — we usually reply **within 2 hours** during business hours!\n\n[Fill the contact form →](/contact)';
         return { text: out, intent: intent };
       }
 
       case 'team': {
         var team = (d.team && d.team.length) ? d.team : FALLBACK.team;
-        var out = '👥 **NeurowexTech Team:**\n\n';
+        var out = '**NeurowexTech Team:**\n\n';
         team.slice(0, 4).forEach(function (m) {
           out += '**' + m.name + '** — *' + (m.role || 'Team Member') + '*\n';
           if (m.bio) out += (m.bio.length > 120 ? m.bio.slice(0, 120) + '…' : m.bio) + '\n\n';
@@ -366,46 +366,46 @@
       }
 
       case 'portfolio':
-        return { text: '🖥️ We\'re really proud of what we\'ve built together with our clients! Over **500 projects** delivered across e-commerce, fintech, healthtech, and EdTech — from Kenya to clients all over the world.\n\nA few highlights: FitSync, ChatSphere, TaskFlow, MediBook, ShopEase, EduLearn & more!\n\n[Check out our full portfolio →](/portfolio)', intent: intent };
+        return { text: 'We\'re really proud of what we\'ve built together with our clients! Over **500 projects** delivered across e-commerce, fintech, healthtech, and EdTech — from Kenya to clients all over the world.\n\nA few highlights: FitSync, ChatSphere, TaskFlow, MediBook, ShopEase, EduLearn & more!\n\n[Check out our full portfolio →](/portfolio)', intent: intent };
 
       case 'location':
-        return { text: '📍 We\'re based in **Nairobi, Kenya** and can discuss remote collaboration for your project.\n\nFeel free to [reach out →](/contact) to talk about what you need.', intent: intent };
+        return { text: 'We\'re based in **Nairobi, Kenya** and can discuss remote collaboration for your project.\n\nFeel free to [reach out →](/contact) to talk about what you need.', intent: intent };
 
       case 'web':
-        return { text: '🌐 Web development is honestly what we love most! Here\'s a quick rundown:\n\n• **Basic website** — from **KSh 13,000** · ready in 1–2 weeks\n• **Business site with CMS** — from **KSh 35,000** · 2–4 weeks\n• **Custom web app** — from **KSh 60,000** · 4–8 weeks\n\nWe work with React, Next.js, Node.js, WordPress and more — whatever fits your project best.\n\n[Get a quote →](/contact) | [See our work →](/portfolio)', intent: intent };
+        return { text: 'Web development is honestly what we love most! Here\'s a quick rundown:\n\n• **Basic website** — from **KSh 13,000** · ready in 1–2 weeks\n• **Business site with CMS** — from **KSh 35,000** · 2–4 weeks\n• **Custom web app** — from **KSh 60,000** · 4–8 weeks\n\nWe work with React, Next.js, Node.js, WordPress and more — whatever fits your project best.\n\n[Get a quote →](/contact) | [See our work →](/portfolio)', intent: intent };
 
       case 'mobile':
-        return { text: '📱 We\'d love to help bring your app idea to life! We build cross-platform apps using Flutter and React Native — so it works great on both iOS and Android without double the cost.\n\n• **Flutter or React Native** — from **KSh 50,000**\n• Most apps are ready in **6–12 weeks** depending on complexity\n\n[Let\'s talk about your idea →](/contact)', intent: intent };
+        return { text: 'We\'d love to help bring your app idea to life! We build cross-platform apps using Flutter and React Native — so it works great on both iOS and Android without double the cost.\n\n• **Flutter or React Native** — from **KSh 50,000**\n• Most apps are ready in **6–12 weeks** depending on complexity\n\n[Let\'s talk about your idea →](/contact)', intent: intent };
 
       case 'ecommerce':
-        return { text: '🛒 We\'ll set you up with a store that actually converts! Here\'s what you get from **KSh 45,000:**\n\n• M-Pesa, card & PayPal payments built right in\n• Product catalogue & inventory management\n• Order tracking & customer dashboard\n• A checkout that looks and feels great on mobile\n• Up and running in **3–6 weeks**\n\n[Get a quote →](/contact)', intent: intent };
+        return { text: 'We\'ll set you up with a store that actually converts! Here\'s what you get from **KSh 45,000:**\n\n• M-Pesa, card & PayPal payments built right in\n• Product catalogue & inventory management\n• Order tracking & customer dashboard\n• A checkout that looks and feels great on mobile\n• Up and running in **3–6 weeks**\n\n[Get a quote →](/contact)', intent: intent };
 
       case 'marketing':
-        return { text: '📈 Let\'s get your brand seen! Our digital marketing packages start from **KSh 12,000/month** and include:\n\n• SEO — so you show up on Google\n• Google Ads & social media management\n• Content marketing & email campaigns\n• Monthly reports so you always know what\'s working\n\n[Learn more →](/services) | [Get a quote →](/contact)', intent: intent };
+        return { text: 'Let\'s get your brand seen! Our digital marketing packages start from **KSh 12,000/month** and include:\n\n• SEO — so you show up on Google\n• Google Ads & social media management\n• Content marketing & email campaigns\n• Monthly reports so you always know what\'s working\n\n[Learn more →](/services) | [Get a quote →](/contact)', intent: intent };
 
       case 'timeline':
-        return { text: '⏱️ Here\'s a rough idea of how long things typically take:\n\n• **Basic website** — 1–2 weeks\n• **Business site with CMS** — 2–4 weeks\n• **E-commerce store** — 3–6 weeks\n• **Custom web app** — 4–8 weeks\n• **Mobile app** — 6–12 weeks\n\nTiming also depends on how quickly you\'re able to provide feedback and content — we\'ll always be upfront if anything might shift. Need it done faster? Just [ask us →](/contact) and we\'ll see what we can do!', intent: intent };
+        return { text: 'Here\'s a rough idea of how long things typically take:\n\n• **Basic website** — 1–2 weeks\n• **Business site with CMS** — 2–4 weeks\n• **E-commerce store** — 3–6 weeks\n• **Custom web app** — 4–8 weeks\n• **Mobile app** — 6–12 weeks\n\nTiming also depends on how quickly you\'re able to provide feedback and content — we\'ll always be upfront if anything might shift. Need it done faster? Just [ask us →](/contact) and we\'ll see what we can do!', intent: intent };
 
       case 'support':
-        return { text: '🛡️ We don\'t just hand things over and disappear — we stay with you! Every package includes at least **1 month of free support** after launch.\n\n• Ongoing maintenance plans available if you want more coverage\n• Bug fixes, updates & hosting help — we\'ve got you\n• We\'ll always get back to you **within 24 hours**\n\n[Talk to us about a support plan →](/contact)', intent: intent };
+        return { text: 'We don\'t just hand things over and disappear — we stay with you! Every package includes at least **1 month of free support** after launch.\n\n• Ongoing maintenance plans available if you want more coverage\n• Bug fixes, updates & hosting help — we\'ve got you\n• We\'ll always get back to you **within 24 hours**\n\n[Talk to us about a support plan →](/contact)', intent: intent };
 
       case 'payment':
-        return { text: '💳 We try to make paying as easy as possible! Here\'s how it works:\n\n• We don\'t take card payments on the site — our team shares payment details with you **directly on WhatsApp** once your order is confirmed\n• **M-Pesa**, bank transfer (KCB, Equity, NCBA), PayPal & Wise\n• **50% upfront, 50% on delivery** — no surprises\n• Milestone payments available for larger projects\n\n[Chat on WhatsApp →](https://wa.me/254769329340) or [send a request →](/contact)', intent: intent };
+        return { text: 'We try to make paying as easy as possible! Here\'s how it works:\n\n• We don\'t take card payments on the site — our team shares payment details with you **directly on WhatsApp** once your order is confirmed\n• **M-Pesa**, bank transfer (KCB, Equity, NCBA), PayPal & Wise\n• **50% upfront, 50% on delivery** — no surprises\n• Milestone payments available for larger projects\n\n[Chat on WhatsApp →](https://wa.me/254769329340) or [send a request →](/contact)', intent: intent };
 
       case 'discount':
-        return { text: '🎁 We love making it work for people! Here are some ways you could save:\n\n• **Student/graduate discount** — just let us know, we\'re happy to help\n• **Referral bonus** — send a client our way and we\'ll knock KSh 5,000 off your next project\n• **Bundle deals** — combine services and we\'ll sort you out\n• **Seasonal promos** — follow us or just ask what\'s on!\n\n[Ask about a deal →](/contact)', intent: intent };
+        return { text: 'We love making it work for people! Here are some ways you could save:\n\n• **Student/graduate discount** — just let us know, we\'re happy to help\n• **Referral bonus** — send a client our way and we\'ll knock KSh 5,000 off your next project\n• **Bundle deals** — combine services and we\'ll sort you out\n• **Seasonal promos** — follow us or just ask what\'s on!\n\n[Ask about a deal →](/contact)', intent: intent };
 
       case 'testimonials':
-        return { text: '⭐ You can browse examples of our work in the [portfolio](/portfolio). If you\'d like to discuss a similar project, [contact us](/contact) and tell us what you want to build.', intent: intent };
+        return { text: 'You can browse examples of our work in the [portfolio](/portfolio). If you\'d like to discuss a similar project, [contact us](/contact) and tell us what you want to build.', intent: intent };
 
       case 'urgent':
-        return { text: '🚨 **We hear you — let\'s move fast!**\n\nThe quickest way to reach us right now:\n\n💬 **WhatsApp:** [Message our team now](https://wa.me/' + ((d.contact || {}).whatsapp || FALLBACK.contact.whatsapp).replace(/\D/g,'') + ')\n📞 **Call:** ' + ((d.contact || {}).phone || FALLBACK.contact.phone) + '\n\nWe do offer **rush delivery** for select projects. Just share your deadline and we\'ll be straight with you about whether we can make it!', intent: intent };
+        return { text: '**We hear you — let\'s move fast!**\n\nThe quickest way to reach us right now:\n\n**WhatsApp:** [Message our team now](https://wa.me/' + ((d.contact || {}).whatsapp || FALLBACK.contact.whatsapp).replace(/\D/g,'') + ')\n**Call:** ' + ((d.contact || {}).phone || FALLBACK.contact.phone) + '\n\nWe do offer **rush delivery** for select projects. Just share your deadline and we\'ll be straight with you about whether we can make it!', intent: intent };
 
       case 'ai':
-        return { text: '🤖 AI is genuinely exciting — and we\'re glad you asked! Here\'s what we can build for you, starting from **KSh 60,000:**\n\n• Custom AI chatbots & virtual assistants (like this one!)\n• Automating repetitive business processes\n• AI-powered analytics to make sense of your data\n• OpenAI / Claude API integrations\n• Machine learning model deployment\n\n[Book a free AI consultation →](/contact)', intent: intent };
+        return { text: 'AI is genuinely exciting — and we\'re glad you asked! Here\'s what we can build for you, starting from **KSh 60,000:**\n\n• Custom AI chatbots & virtual assistants (like this one!)\n• Automating repetitive business processes\n• AI-powered analytics to make sense of your data\n• OpenAI / Claude API integrations\n• Machine learning model deployment\n\n[Book a free AI consultation →](/contact)', intent: intent };
 
       case 'graphic':
-        return { text: '🎨 Great design makes such a difference! We handle it all, starting from **KSh 8,000:**\n\n• Logo & brand identity\n• Social media graphics\n• Flyers, posters & banners\n• Pitch decks\n• Packaging design\n\nWe work fast too — most jobs are wrapped up in **3–5 days**.\n\n[Get a quote →](/contact)', intent: intent };
+        return { text: 'Great design makes such a difference! We handle it all, starting from **KSh 8,000:**\n\n• Logo & brand identity\n• Social media graphics\n• Flyers, posters & banners\n• Pitch decks\n• Packaging design\n\nWe work fast too — most jobs are wrapped up in **3–5 days**.\n\n[Get a quote →](/contact)', intent: intent };
 
       case 'faq': {
         var faqs = d.faqs || [];
@@ -423,21 +423,21 @@
 
       case 'compare': {
         var wa2 = ((d.contact || {}).whatsapp || FALLBACK.contact.whatsapp).replace(/\D/g,'');
-        return { text: '📊 **Which package is right for you?**\n\n🟢 **Basic — KSh 13,000**\nBest for: personal sites, portfolios, small businesses\n  ✓ 3–5 pages · contact form · mobile-ready · 2 weeks\n\n🔵 **Business — KSh 35,000**\nBest for: growing businesses needing a CMS & blog\n  ✓ Up to 10 pages · edit your own content · SEO · WhatsApp\n\n🟠 **E-commerce — KSh 45,000**\nBest for: selling products or services online\n  ✓ M-Pesa + card payments · product catalogue · order tracking\n\n🔴 **Enterprise — Custom quote**\nBest for: large-scale apps, custom integrations, SaaS\n\n💡 Not sure? [WhatsApp us](https://wa.me/' + wa2 + ') — we\'ll recommend the right fit in minutes!', intent: intent };
+        return { text: '**Which package is right for you?**\n\n**Basic — KSh 13,000**\nBest for: personal sites, portfolios, small businesses\n  ✓ 3–5 pages · contact form · mobile-ready · 2 weeks\n\n**Business — KSh 35,000**\nBest for: growing businesses needing a CMS & blog\n  ✓ Up to 10 pages · edit your own content · SEO · WhatsApp\n\n**E-commerce — KSh 45,000**\nBest for: selling products or services online\n  ✓ M-Pesa + card payments · product catalogue · order tracking\n\n**Enterprise — Custom quote**\nBest for: large-scale apps, custom integrations, SaaS\n\nNot sure? [WhatsApp us](https://wa.me/' + wa2 + ') — we\'ll recommend the right fit in minutes!', intent: intent };
       }
 
       case 'getstarted': {
         var wa3 = ((d.contact || {}).whatsapp || FALLBACK.contact.whatsapp).replace(/\D/g,'');
-        return { text: '🚀 **Let\'s build something great!**\n\nHere\'s how it works:\n\n1️⃣ **Tell us what you need** — website, app, design?\n2️⃣ **Free quote within 2 hours** — no obligation\n3️⃣ **Agree on scope & timeline** — no surprises\n4️⃣ **We build, you review** — staged delivery\n5️⃣ **Launch + support** — 1 month included\n\n💳 Pay **50% now, 50% on delivery** · M-Pesa accepted\n\n👇 **Pick the fastest path:**\n💬 [WhatsApp us now](https://wa.me/' + wa3 + ') · [Fill our form →](/contact)', intent: intent };
+        return { text: '**Let\'s build something great!**\n\nHere\'s how it works:\n\n1. **Tell us what you need** — website, app, design?\n2. **Free quote within 2 hours** — no obligation\n3. **Agree on scope & timeline** — no surprises\n4. **We build, you review** — staged delivery\n5. **Launch + support** — 1 month included\n\nPay **50% now, 50% on delivery** · M-Pesa accepted\n\n**Pick the fastest path:**\n[WhatsApp us now](https://wa.me/' + wa3 + ') · [Fill our form →](/contact)', intent: intent };
       }
 
       case 'seo': {
-        return { text: '📈 Want to actually show up on Google? Here\'s what our SEO service covers:\n\n  ✓ Full site audit — we\'ll find exactly what\'s holding you back\n  ✓ Keyword research & strategy\n  ✓ On-page optimisation (titles, meta, headings, schema)\n  ✓ Technical SEO — speed, Core Web Vitals, mobile\n  ✓ Local SEO & Google Business Profile\n  ✓ Backlink building\n  ✓ Monthly ranking reports so you can track progress\n\n**Starting from KSh 12,000/month.** By the way — every website we build is already SEO-ready from day one.\n\n[Get a free SEO audit →](/contact) | [Learn more →](/services)', intent: intent };
+        return { text: 'Want to actually show up on Google? Here\'s what our SEO service covers:\n\n  ✓ Full site audit — we\'ll find exactly what\'s holding you back\n  ✓ Keyword research & strategy\n  ✓ On-page optimisation (titles, meta, headings, schema)\n  ✓ Technical SEO — speed, Core Web Vitals, mobile\n  ✓ Local SEO & Google Business Profile\n  ✓ Backlink building\n  ✓ Monthly ranking reports so you can track progress\n\n**Starting from KSh 12,000/month.** By the way — every website we build is already SEO-ready from day one.\n\n[Get a free SEO audit →](/contact) | [Learn more →](/services)', intent: intent };
       }
 
       default: {
         var c3 = d.contact || {};
-        return { text: 'Hmm, I\'m not quite sure I caught that — sorry about that! 😊 Here are some things you could try asking:\n\n• **"How much is a basic website?"**\n• **"What services do you offer?"**\n• **"Compare your pricing plans"**\n• **"How do I get started?"**\n\n' + (c3.email ? 'Or just drop us an email at **' + c3.email + '** and we\'ll sort you out personally!' : '[Contact us →](/contact) and we\'ll get back to you personally.'), intent: 'fallback' };
+        return { text: 'Hmm, I\'m not quite sure I caught that — sorry about that! Here are some things you could try asking:\n\n• **"How much is a basic website?"**\n• **"What services do you offer?"**\n• **"Compare your pricing plans"**\n• **"How do I get started?"**\n\n' + (c3.email ? 'Or just drop us an email at **' + c3.email + '** and we\'ll sort you out personally!' : '[Contact us →](/contact) and we\'ll get back to you personally.'), intent: 'fallback' };
       }
     }
   }
@@ -776,22 +776,22 @@
 
     /* live activity notification */
     '<div class="nw-notif" id="nwNotif">',
-      '<span class="nw-notif-icon" id="nwNotifIcon">⚡</span>',
+      '<span class="nw-notif-icon" id="nwNotifIcon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>',
       '<span class="nw-notif-text" id="nwNotifText">Tell us what you want to build</span>',
     '</div>',
 
     /* teaser bubble */
     '<div class="nw-teaser" id="nwTeaser">',
-      '<div class="nw-teaser-av">🤖</div>',
+      '<div class="nw-teaser-av"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>',
       '<div class="nw-teaser-text">',
-        '<span class="nw-teaser-name">NeurowexTech · AI Support</span>',
-        '<span class="nw-teaser-msg" id="nwTeaserMsg">👋 Hi! A basic website is just KSh 13,000. Ask me anything!</span>',
+        '<span class="nw-teaser-name">NeurowexTech Support</span>',
+        '<span class="nw-teaser-msg" id="nwTeaserMsg">Hi! A basic website is just KSh 13,000. Ask me anything!</span>',
       '</div>',
       '<button class="nw-teaser-close" id="nwTeaserClose" aria-label="Dismiss">×</button>',
     '</div>',
 
     /* label beside button */
-    '<div class="nw-label" id="nwLabel">💬 Chat with us</div>',
+    '<div class="nw-label" id="nwLabel">Chat with us</div>',
 
     /* floating button */
     '<button class="nw-btn" id="nwBtn" aria-label="Chat with NeurowexTech" title="NeurowexTech Support">',
@@ -811,10 +811,10 @@
     /* chat panel */
     '<div class="nw-panel" id="nwPanel" role="dialog" aria-label="NeurowexTech Support Chat" aria-modal="true">',
       '<div class="nw-hdr">',
-        '<div class="nw-hdr-av">🤖</div>',
+        '<div class="nw-hdr-av"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>',
         '<div class="nw-hdr-info">',
-          '<div class="nw-hdr-name">NeurowexTech · AI Support</div>',
-          '<div class="nw-hdr-sub">AI Support · Kenya 🇰🇪</div>',
+          '<div class="nw-hdr-name">NeurowexTech Support</div>',
+          '<div class="nw-hdr-sub">Nairobi, Kenya</div>',
           '<div class="nw-hdr-status"><span class="nw-dot"></span><span id="nwOnlineTxt">Online · we reply in &lt;2 hours</span></div>',
         '</div>',
         '<div class="nw-hdr-acts">',
@@ -833,12 +833,12 @@
       '</div>',
       '<div class="nw-body" id="nwBody"></div>',
       '<div class="nw-chips" id="nwChips">',
-        '<button class="nw-chip" data-q="How much is a basic website?">💰 Website cost</button>',
-        '<button class="nw-chip" data-q="What services do you offer?">🛠️ Services</button>',
-        '<button class="nw-chip" data-q="What courses are available?">🎓 Academy</button>',
-        '<button class="nw-chip" data-q="How can I contact you?">📬 Contact</button>',
-        '<button class="nw-chip" data-q="Who is the founder?">👨‍💼 Founder</button>',
-        '<button class="nw-chip" data-q="How long does it take to build a website?">⏱️ Timeline</button>',
+        '<button class="nw-chip" data-q="How much is a basic website?">Website cost</button>',
+        '<button class="nw-chip" data-q="What services do you offer?">Services</button>',
+        '<button class="nw-chip" data-q="What courses are available?">Academy</button>',
+        '<button class="nw-chip" data-q="How can I contact you?">Contact</button>',
+        '<button class="nw-chip" data-q="Who is the founder?">Founder</button>',
+        '<button class="nw-chip" data-q="How long does it take to build a website?">Timeline</button>',
       '</div>',
       '<div class="nw-foot">',
         '<textarea class="nw-inp" id="nwInp" rows="1" placeholder="Ask about pricing, courses, timeline…" aria-label="Your message"></textarea>',
@@ -856,7 +856,7 @@
           '</svg>',
         '</button>',
       '</div>',
-      '<div class="nw-brand">Powered by <strong>NeurowexTech</strong> · AI Support Team 🇰🇪</div>',
+      '<div class="nw-brand">Powered by <strong>NeurowexTech</strong> · Support Team</div>',
     '</div>',
   ].join('');
 
@@ -1018,7 +1018,7 @@
 
     var iconEl = document.getElementById('nwNotifIcon');
     var textEl = document.getElementById('nwNotifText');
-    if (iconEl) iconEl.textContent = n.icon;
+    if (iconEl) iconEl.innerHTML = '<i class="fa-solid fa-' + n.icon + '" aria-hidden="true"></i>';
     if (textEl) textEl.textContent = n.text;
 
     this.$notif.classList.add('nw-notif-vis');
@@ -1049,15 +1049,15 @@
       var t1 = self._showTyping();
       setTimeout(function () {
         t1.remove();
-        self._addBot(timeGreeting() + '! 👋 I\'m NeurowexTech\'s virtual assistant. Ask me about our services, courses, or how to get in touch.');
+        self._addBot(timeGreeting() + '! I\'m NeurowexTech\'s virtual assistant. Ask me about our services, courses, or how to get in touch.');
         var t2 = self._showTyping();
         setTimeout(function () {
           t2.remove();
           var pg = pageCtx();
-          var extra = pg === 'academy'   ? '\n\n🎓 You\'re on the Academy page — I can help you find the perfect course!'
-                    : pg === 'services'  ? '\n\n🛠️ You\'re browsing our services — ask me about pricing or timelines!'
-                    : pg === 'contact'   ? '\n\n📬 Ready to get in touch? Ask me anything first!'
-                    : '\n\n💡 Quick fact: a basic website starts from just **KSh 13,000** — ask me anything!';
+          var extra = pg === 'academy'   ? '\n\nYou\'re on the Academy page — I can help you find the perfect course!'
+                    : pg === 'services'  ? '\n\nYou\'re browsing our services — ask me about pricing or timelines!'
+                    : pg === 'contact'   ? '\n\nReady to get in touch? Ask me anything first!'
+                    : '\n\nQuick fact: a basic website starts from just **KSh 13,000** — ask me anything!';
           self._addBot('Ask me about **services, pricing, courses, the team**, or anything else.' + extra);
         }, 950);
       }, 780);
@@ -1079,7 +1079,7 @@
     this._clearIdleTimer();
     this._idleTimer = setTimeout(function () {
       if (self.open && !self.busy) {
-        self._addBot('Still there? 😊 Here are some things I can quickly answer:\n\n• **"How much is a basic website?"** → KSh 13,000\n• **"Who is the founder?"** → Johnston J\n• **"What free courses do you have?"** → Several!\n\nOr [WhatsApp us directly →](https://wa.me/' + FALLBACK.contact.whatsapp.replace(/\D/g, '') + ') 💬');
+        self._addBot('Still there? Here are some things I can quickly answer:\n\n• **"How much is a basic website?"** → KSh 13,000\n• **"Who is the founder?"** → Johnston J\n• **"What free courses do you have?"** → Several!\n\nOr [WhatsApp us directly →](https://wa.me/' + FALLBACK.contact.whatsapp.replace(/\D/g, '') + ')');
       }
     }, 45000);
   };
@@ -1129,43 +1129,43 @@
     var self = this;
     /* remap chip label → question */
     var labelToQ = {
-      '💰 Pricing':          'What are your prices?',
-      '⏱️ Timeline':         'How long does it take to build a website?',
-      '📬 Get a quote':      'How can I get a quote?',
-      '📞 WhatsApp us':      'How can I contact you?',
-      '⏱️ How long?':        'How long does it take?',
-      '💳 Payment options':  'How can I pay?',
-      '🎓 Free courses?':    'Are there free courses?',
-      '📜 Certificates?':    'Do you offer certificates?',
-      '🔗 Browse /learn':    'What courses are available?',
-      '💬 WhatsApp now':     'How can I contact you?',
-      '📧 Send email':       'What is your email address?',
-      '📋 Contact form':     'How can I contact you?',
-      '👨‍💼 Our founder':   'Who is the founder?',
-      '🛠️ Our services':     'What services do you offer?',
-      '📂 Portfolio':        'Can I see your portfolio?',
-      '💰 Basic site cost?': 'How much is a basic website?',
-      '🛒 E-commerce?':      'How much is an e-commerce store?',
-      '💰 App pricing':      'How much does a mobile app cost?',
-      '📱 Cross-platform?':  'Do you build cross-platform apps?',
-      '💳 M-Pesa support?':  'Do you support M-Pesa payments?',
-      '📈 SEO details':      'Tell me about your SEO service',
-      '📬 Contact us':       'How can I contact you?',
-      '📬 Ask for a deal':   'Do you offer discounts?',
-      '🌍 International?':   'Do you work with clients outside Kenya?',
-      '💰 AI pricing':       'How much does an AI solution cost?',
-      '💰 Graphic pricing':  'How much does graphic design cost?',
-      '📂 Our portfolio':    'Can I see your portfolio?',
-      '🎓 Free courses':     'Are there free courses?',
-      '📬 Contact form':     'How can I contact you?',
-      '🛠️ Services':         'What services do you offer?',
-      '💰 Pricing':          'What are your prices?',
-      '📬 Contact':          'How can I contact you?',
-      '🚀 Get started':      'I want to get started on a project',
-      '📊 Compare plans':    'Can you compare your packages?',
-      '📈 SEO pricing':      'How much does SEO cost?',
-      '💬 WhatsApp now':     'How can I contact you?',
-      '📬 Fill contact form':'How can I contact you?',
+      'Pricing':          'What are your prices?',
+      'Timeline':         'How long does it take to build a website?',
+      'Get a quote':      'How can I get a quote?',
+      'WhatsApp us':      'How can I contact you?',
+      'How long?':        'How long does it take?',
+      'Payment options':  'How can I pay?',
+      'Free courses?':    'Are there free courses?',
+      'Certificates?':    'Do you offer certificates?',
+      'Browse /learn':    'What courses are available?',
+      'WhatsApp now':     'How can I contact you?',
+      'Send email':       'What is your email address?',
+      'Contact form':     'How can I contact you?',
+      'Our founder':   'Who is the founder?',
+      'Our services':     'What services do you offer?',
+      'Portfolio':        'Can I see your portfolio?',
+      'Basic site cost?': 'How much is a basic website?',
+      'E-commerce?':      'How much is an e-commerce store?',
+      'App pricing':      'How much does a mobile app cost?',
+      'Cross-platform?':  'Do you build cross-platform apps?',
+      'M-Pesa support?':  'Do you support M-Pesa payments?',
+      'SEO details':      'Tell me about your SEO service',
+      'Contact us':       'How can I contact you?',
+      'Ask for a deal':   'Do you offer discounts?',
+      'International?':   'Do you work with clients outside Kenya?',
+      'AI pricing':       'How much does an AI solution cost?',
+      'Graphic pricing':  'How much does graphic design cost?',
+      'Our portfolio':    'Can I see your portfolio?',
+      'Free courses':     'Are there free courses?',
+      'Contact form':     'How can I contact you?',
+      'Services':         'What services do you offer?',
+      'Pricing':          'What are your prices?',
+      'Contact':          'How can I contact you?',
+      'Get started':      'I want to get started on a project',
+      'Compare plans':    'Can you compare your packages?',
+      'SEO pricing':      'How much does SEO cost?',
+      'WhatsApp now':     'How can I contact you?',
+      'Fill contact form':'How can I contact you?',
     };
 
     setTimeout(function () {
@@ -1187,7 +1187,7 @@
     var t = ftime();
     var el = document.createElement('div');
     el.className = 'nw-msg nw-u';
-    el.innerHTML = '<div><div class="nw-bbl">' + esc(text) + '</div><div class="nw-ts">' + t + '</div></div><div class="nw-av">👤</div>';
+    el.innerHTML = '<div><div class="nw-bbl">' + esc(text) + '</div><div class="nw-ts">' + t + '</div></div><div class="nw-av"><i class="fa-solid fa-user" aria-hidden="true"></i></div>';
     this.$body.appendChild(el);
     this.msgs.push({ r: 'u', text: text, t: t });
     saveHistory(this.msgs);
@@ -1198,7 +1198,7 @@
     var t = ftime();
     var el = document.createElement('div');
     el.className = 'nw-msg nw-b';
-    el.innerHTML = '<div class="nw-av">🤖</div><div><div class="nw-bbl">' + md(text) + '</div><div class="nw-ts">' + t + '</div></div>';
+    el.innerHTML = '<div class="nw-av"><i class="fa-solid fa-headset" aria-hidden="true"></i></div><div><div class="nw-bbl">' + md(text) + '</div><div class="nw-ts">' + t + '</div></div>';
     this.$body.appendChild(el);
     this.msgs.push({ r: 'b', text: text, t: t });
     saveHistory(this.msgs);
@@ -1208,7 +1208,7 @@
   Widget.prototype._showTyping = function () {
     var el = document.createElement('div');
     el.className = 'nw-msg nw-b';
-    el.innerHTML = '<div class="nw-av">🤖</div><div class="nw-typing"><span></span><span></span><span></span></div>';
+    el.innerHTML = '<div class="nw-av"><i class="fa-solid fa-headset" aria-hidden="true"></i></div><div class="nw-typing"><span></span><span></span><span></span></div>';
     this.$body.appendChild(el);
     this._scrollBottom();
     return el;
@@ -1223,8 +1223,8 @@
     this.$body.innerHTML = '';
     saveHistory([]);
     this.$chips.innerHTML = '';
-    ['💰 Website cost', '🛠️ Services', '🎓 Academy', '📬 Contact', '👨‍💼 Founder', '⏱️ Timeline'].forEach(function (lbl) {
-      var qMap = { '💰 Website cost': 'How much is a basic website?', '🛠️ Services': 'What services do you offer?', '🎓 Academy': 'What courses are available?', '📬 Contact': 'How can I contact you?', '👨‍💼 Founder': 'Who is the founder?', '⏱️ Timeline': 'How long does it take to build a website?' };
+    ['Website cost', 'Services', 'Academy', 'Contact', 'Founder', 'Timeline'].forEach(function (lbl) {
+      var qMap = { 'Website cost': 'How much is a basic website?', 'Services': 'What services do you offer?', 'Academy': 'What courses are available?', 'Contact': 'How can I contact you?', 'Founder': 'Who is the founder?', 'Timeline': 'How long does it take to build a website?' };
       var btn = document.createElement('button');
       btn.className = 'nw-chip';
       btn.setAttribute('data-q', qMap[lbl] || lbl);
@@ -1232,7 +1232,7 @@
       document.getElementById('nwChips').appendChild(btn);
     });
     this.$chips.style.display = 'flex';
-    this._addBot('Chat cleared! 👋 ' + timeGreeting() + ' — how can I help you today?');
+    this._addBot('Chat cleared! ' + timeGreeting() + ' — how can I help you today?');
     this._resetIdleTimer();
   };
 
@@ -1243,10 +1243,10 @@
       var el = document.createElement('div');
       if (m.r === 'u') {
         el.className = 'nw-msg nw-u';
-        el.innerHTML = '<div><div class="nw-bbl">' + esc(m.text) + '</div><div class="nw-ts">' + (m.t || '') + '</div></div><div class="nw-av">👤</div>';
+        el.innerHTML = '<div><div class="nw-bbl">' + esc(m.text) + '</div><div class="nw-ts">' + (m.t || '') + '</div></div><div class="nw-av"><i class="fa-solid fa-user" aria-hidden="true"></i></div>';
       } else {
         el.className = 'nw-msg nw-b';
-        el.innerHTML = '<div class="nw-av">🤖</div><div><div class="nw-bbl">' + md(m.text) + '</div><div class="nw-ts">' + (m.t || '') + '</div></div>';
+        el.innerHTML = '<div class="nw-av"><i class="fa-solid fa-headset" aria-hidden="true"></i></div><div><div class="nw-bbl">' + md(m.text) + '</div><div class="nw-ts">' + (m.t || '') + '</div></div>';
       }
       self.$body.appendChild(el);
     });
@@ -1257,7 +1257,7 @@
   Widget.prototype._toggleVoice = function () {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
-      this._addBot('Voice input isn\'t supported in your browser. Please use Chrome or type your question 😊');
+      this._addBot('Voice input isn\'t supported in your browser. Please use Chrome or type your question');
       return;
     }
     if (this.$mic.classList.contains('nw-rec')) {

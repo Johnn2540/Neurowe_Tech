@@ -1085,7 +1085,7 @@ body.dark .nl-mini-input { background: rgba(255,255,255,.05); border-color: rgba
 </button>
 <div id="toast" role="status" aria-live="polite"><i class="fas fa-check-circle" style="color:var(--emerald)" aria-hidden="true"></i><span id="toast-msg">Done!</span></div>
 <div id="cookie-bar">
-  <p>🍪 We use cookies to improve your experience. By continuing, you agree to our cookie policy.</p>
+  <p><i class="fa-solid fa-cookie-bite nw-ico" aria-hidden="true"></i> We use cookies to improve your experience. By continuing, you agree to our cookie policy.</p>
   <button id="cookie-accept">Accept</button>
 </div>
 <!-- MOBILE OVERLAY & PANEL -->
@@ -1348,9 +1348,9 @@ body.dark .nl-mini-input { background: rgba(255,255,255,.05); border-color: rgba
             <div class="rel-img">
               {{#if this.image_url}}
               <img src="{{this.image_url}}" alt="{{this.title}}" loading="lazy"
-                   onerror="this.parentElement.innerHTML='<div class=\"rel-img-ph\" style=\"background:var(--blue-pale)\">📝</div>'" />
+                   onerror="this.parentElement.innerHTML='<div class=\"rel-img-ph\" style=\"background:var(--blue-pale)\"><i class="fa-solid fa-pen-to-square nw-ico" aria-hidden="true"></i></div>'" />
               {{else}}
-              <div class="rel-img-ph" style="background:var(--blue-pale)">📝</div>
+              <div class="rel-img-ph" style="background:var(--blue-pale)"><i class="fa-solid fa-pen-to-square nw-ico" aria-hidden="true"></i></div>
               {{/if}}
             </div>
             <div class="rel-body">
@@ -1436,7 +1436,7 @@ body.dark .nl-mini-input { background: rgba(255,255,255,.05); border-color: rgba
       <div style="background:var(--g-hero);border-radius:var(--r-xl);padding:22px 18px;text-align:center;position:relative;overflow:hidden;" data-aos="fade-up">
         <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(26,86,232,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(26,86,232,.07) 1px,transparent 1px);background-size:28px 28px;pointer-events:none"></div>
         <div style="position:relative;">
-          <div style="font-size:1.8rem;margin-bottom:10px;">🚀</div>
+          <div style="font-size:1.8rem;margin-bottom:10px;"><i class="fa-solid fa-rocket nw-ico" aria-hidden="true"></i></div>
           <h4 style="font-size:.95rem;font-weight:800;color:#fff;margin-bottom:7px;">Build with NeurowexTech</h4>
           <p style="font-size:.74rem;color:rgba(255,255,255,.52);margin-bottom:14px;line-height:1.6;">Ship your MVP in 6 weeks. Web, mobile, AI.</p>
           <a href="/#contact" class="btn-orange" style="padding:9px 16px;font-size:.8rem;width:100%;justify-content:center;">Start a Project</a>
@@ -1455,7 +1455,7 @@ body.dark .nl-mini-input { background: rgba(255,255,255,.05); border-color: rgba
     <div class="container">
       <div class="footer-cta-inner">
         <div class="footer-cta-text">
-          <h4>Ready to build something great? 🚀</h4>
+          <h4>Ready to build something great?</h4>
           <p>Free 30-min consultation — no strings attached.</p>
         </div>
         <div class="footer-cta-actions">
@@ -1498,7 +1498,7 @@ body.dark .nl-mini-input { background: rgba(255,255,255,.05); border-color: rgba
             <li><a href="#portfolio"><i class="fas fa-briefcase"></i> Portfolio</a></li>
             <li><a href="#team"><i class="fas fa-users"></i> Team</a></li>
             <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
-            <li><a href="/learn" class="academy-link"><i class="fas fa-graduation-cap"></i> Academy 🎓</a></li>
+            <li><a href="/learn" class="academy-link"><i class="fas fa-graduation-cap"></i> Academy</a></li>
           </ul>
         </div>
 
@@ -1536,7 +1536,7 @@ body.dark .nl-mini-input { background: rgba(255,255,255,.05); border-color: rgba
             <div class="fci-icon"><i class="fas fa-map-marker-alt"></i></div>
             <div class="fci-text">
               <span class="fci-label">Location</span>
-              <span class="fci-val">Nairobi, Kenya 🇰🇪</span>
+              <span class="fci-val">Nairobi, Kenya</span>
             </div>
           </div>
           <div class="footer-hours">
@@ -1726,9 +1726,9 @@ document.getElementById('postNlForm')?.addEventListener('submit', async e => {
     });
     const d = await r.json();
     if(d.success) {
-      msg.innerHTML = '<span style="color:var(--emerald)"><i class="fas fa-check-circle"></i> Subscribed! 🎉</span>';
+      msg.innerHTML = '<span style="color:var(--emerald)"><i class="fas fa-check-circle"></i> Subscribed!</span>';
       document.getElementById('postNlEmail').value = '';
-      showToast('Subscribed! Welcome aboard 🎉');
+      showToast('Subscribed! Welcome aboard');
     } else {
       msg.innerHTML = `<span style="color:#ef4444"><i class="fas fa-exclamation-circle"></i> ${d.message}</span>`;
     }

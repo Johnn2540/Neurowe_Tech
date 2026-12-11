@@ -518,7 +518,7 @@ footer{background:#050810;color:rgba(255,255,255,.48);font-size:.82rem;border-to
   <span id="toast-msg">Done!</span>
 </div>
 <div id="cookie-bar">
-  <p>🍪 We use cookies to improve your experience. <a href="/cookie-policy" style="color:var(--blue)">Learn more</a></p>
+  <p><i class="fa-solid fa-cookie-bite nw-ico" aria-hidden="true"></i> We use cookies to improve your experience. <a href="/cookie-policy" style="color:var(--blue)">Learn more</a></p>
   <button id="cookie-accept">Accept</button>
 </div>
 
@@ -1001,7 +1001,7 @@ footer{background:#050810;color:rgba(255,255,255,.48);font-size:.82rem;border-to
                 <polyline class="check-path" points="10,25 20,35 38,15"/>
               </svg>
             </div>
-            <h3>Application Submitted! 🎉</h3>
+            <h3>Application Submitted!</h3>
             <p>Thank you for applying to teach on NeurowexTech Academy. Our team will review your application and reach out within <strong>48 hours</strong>.</p>
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
               <a href="/learn" class="btn btn-outline" style="border-radius:var(--r-pill)">Browse Courses</a>
@@ -1066,7 +1066,7 @@ footer{background:#050810;color:rgba(255,255,255,.48);font-size:.82rem;border-to
     <div class="container">
       <div class="footer-cta-inner">
         <div class="footer-cta-text">
-          <h4>Ready to launch your first course? 🎓</h4>
+          <h4>Ready to launch your first course?</h4>
           <p>Apply in 5 minutes — go live within 2 weeks.</p>
         </div>
         <div class="footer-cta-btns">
@@ -1112,7 +1112,7 @@ footer{background:#050810;color:rgba(255,255,255,.48);font-size:.82rem;border-to
           <div class="footer-col-title">Contact</div>
           <div class="fci"><div class="fci-ic"><i class="fas fa-envelope"></i></div><div><div class="fci-label">Email</div><div class="fci-val"><a href="mailto:techneurowex@gmail.com">techneurowex@gmail.com</a></div></div></div>
           <div class="fci"><div class="fci-ic"><i class="fab fa-whatsapp"></i></div><div><div class="fci-label">WhatsApp</div><div class="fci-val"><a href="https://wa.me/254769329340" target="_blank" rel="noopener">+254 769 329 340</a></div></div></div>
-          <div class="fci"><div class="fci-ic"><i class="fas fa-map-marker-alt"></i></div><div><div class="fci-label">Location</div><div class="fci-val">Nairobi, Kenya 🇰🇪</div></div></div>
+          <div class="fci"><div class="fci-ic"><i class="fas fa-map-marker-alt"></i></div><div><div class="fci-label">Location</div><div class="fci-val">Nairobi, Kenya</div></div></div>
           <div class="footer-hours"><span class="hdot"></span> Mon – Fri · 9 am – 6 pm EAT</div>
         </div>
       </div>
@@ -1269,7 +1269,7 @@ document.getElementById('instructorForm').addEventListener('submit',async functi
     var succ=document.getElementById('formSuccess');
     succ.style.display='block';
     succ.scrollIntoView({behavior:'smooth',block:'center'});
-    toast('Application sent! We\'ll be in touch within 48 hrs ✅');
+    toast('Application sent! We\'ll be in touch within 48 hrs');
   }catch(err){
     btn.classList.remove('loading');btn.disabled=false;
     toast('Network error — please check your connection or reach us on WhatsApp.',true);

@@ -1071,7 +1071,7 @@ body.dark .nw-modal-foot { border-color: rgba(255,255,255,.07); }
 
 <div id="toast" role="status" aria-live="polite"><i class="fas fa-check-circle" style="color:var(--emerald)" aria-hidden="true"></i><span id="toast-msg">Done!</span></div>
 <div id="cookie-bar">
-  <p>🍪 We use cookies to improve your experience. By continuing, you agree to our cookie policy.</p>
+  <p><i class="fa-solid fa-cookie-bite nw-ico" aria-hidden="true"></i> We use cookies to improve your experience. By continuing, you agree to our cookie policy.</p>
   <button id="cookie-accept">Accept</button>
 </div>
 
@@ -1168,7 +1168,7 @@ body.dark .nw-modal-foot { border-color: rgba(255,255,255,.07); }
   <!-- ── DASHBOARD PAGE ── -->
   <div class="db-body db-page" id="page-dashboard">
     <div class="db-page-head">
-      <h2>Welcome back, <span class="g-blue">{{user.username}}</span> 👋</h2>
+      <h2>Welcome back, <span class="g-blue">{{user.username}}</span></h2>
       <p>Here's an overview of your projects and account activity.</p>
     </div>
 
@@ -1284,7 +1284,7 @@ body.dark .nw-modal-foot { border-color: rgba(255,255,255,.07); }
   <!-- ── MY COURSES PAGE ── -->
   <div class="db-body db-page" id="page-courses" style="display:none">
     <div class="db-page-head">
-      <h2>My <span class="g-blue">Courses</span> 🎓</h2>
+      <h2>My <span class="g-blue">Courses</span></h2>
       <p>All your enrolled courses — track progress and continue learning.</p>
     </div>
     <!-- Enrollment summary strip -->
@@ -1308,7 +1308,7 @@ body.dark .nw-modal-foot { border-color: rgba(255,255,255,.07); }
         {{#each enrollments}}
         <div class="db-card" style="padding:0;overflow:hidden;border-radius:var(--r-xl)">
           <div style="height:130px;background:linear-gradient(135deg,#0f1628,#1c2840);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:2.4rem">
-            {{#if image_url}}<img src="{{image_url}}" alt="{{title}}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">{{else}}🎓{{/if}}
+            {{#if image_url}}<img src="{{image_url}}" alt="{{title}}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">{{else}}{{/if}}
             <span style="position:absolute;top:8px;left:10px;background:rgba(8,12,24,.72);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px 10px;font-size:.62rem;font-weight:800;color:rgba(255,255,255,.7)">{{category}}</span>
             <span style="position:absolute;top:8px;right:10px;background:{{#if (eq status 'active')}}rgba(13,191,126,.2){{else}}rgba(26,86,232,.2){{/if}};border:1px solid {{#if (eq status 'active')}}rgba(13,191,126,.3){{else}}rgba(26,86,232,.3){{/if}};border-radius:999px;padding:3px 10px;font-size:.62rem;font-weight:800;color:{{#if (eq status 'active')}}#34d399{{else}}#93c5fd{{/if}}">{{status}}</span>
           </div>
@@ -1335,7 +1335,7 @@ body.dark .nw-modal-foot { border-color: rgba(255,255,255,.07); }
     </div>
     <!-- Browse CTA shown when empty after JS check -->
     <div id="noCoursesMsg" style="display:none;text-align:center;padding:48px 24px">
-      <div style="font-size:3rem;margin-bottom:14px">📚</div>
+      <div style="font-size:3rem;margin-bottom:14px"><i class="fa-solid fa-book-open nw-ico" aria-hidden="true"></i></div>
       <h3 style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:1.3rem;margin-bottom:8px">No courses enrolled yet</h3>
       <p style="color:var(--slate);margin-bottom:22px;font-size:.9rem">Browse our academy and enrol in your first course — free to get started.</p>
       <a href="/learn" style="display:inline-flex;align-items:center;gap:7px;background:var(--g-blue);color:#fff;padding:11px 24px;border-radius:999px;font-weight:700;font-size:.88rem;text-decoration:none">
@@ -1673,7 +1673,7 @@ async function loadUserCourses() {
       const enrolled = new Date(e.enrolled_at).toLocaleDateString('en-KE', {month:'short', day:'numeric', year:'numeric'});
       const imgHtml = e.image_url 
         ? '<img src="' + e.image_url + '" alt="' + e.title + '" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">' 
-        : '<span style="position:relative;z-index:1;font-size:2.4rem">🎓</span>';
+        : '<span style="position:relative;z-index:1;font-size:2.4rem"><i class="fa-solid fa-graduation-cap nw-ico" aria-hidden="true"></i></span>';
 
       return `
         <div class="db-card" style="padding:0;overflow:hidden;border-radius:var(--r-xl);transition:transform .22s,box-shadow .22s" onmouseenter="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(8,12,24,.14)'" onmouseleave="this.style.transform='';this.style.boxShadow=''">
@@ -1780,7 +1780,7 @@ async function loadFeaturedProjects() {
         const statusCol = p.status === 'Completed' ? 'var(--emerald)' : p.status === 'In Progress' ? 'var(--blue)' : 'var(--orange)';
         return `
         <div style="display:flex;align-items:center;gap:12px;background:var(--ghost);border-radius:var(--r-md);padding:10px 12px;" class="proj-row">
-          <div style="width:46px;height:46px;border-radius:10px;flex-shrink:0;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">📁</div>
+          <div style="width:46px;height:46px;border-radius:10px;flex-shrink:0;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;font-size:1.3rem;"><i class="fa-solid fa-folder nw-ico" aria-hidden="true"></i></div>
           <div style="flex:1;min-width:0;">
             <div style="font-size:.83rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
             <div style="font-size:.7rem;color:${statusCol};font-weight:600;">${p.status || 'Planning'}</div>
@@ -1854,7 +1854,7 @@ function submitProjectRequest() {
     body: JSON.stringify({ name: name, type: type, description: desc, budget: budget })
   }).then(function(r) { return r.json(); }).then(function(d) {
     if(d.success) { 
-      showToast('Project request submitted! 🎉', 'success'); 
+      showToast('Project request submitted!', 'success'); 
       closeModal('requestModal'); 
       setTimeout(function() { location.reload(); }, 1500); 
     } else { 

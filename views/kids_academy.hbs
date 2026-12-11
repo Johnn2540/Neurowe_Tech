@@ -238,7 +238,7 @@ button,input{font-family:'Plus Jakarta Sans',sans-serif}
     <ul class="nav-links">
       <li><a href="/">Home</a></li>
       <li><a href="/learn">Academy</a></li>
-      <li><a href="/kids-academy" class="kids-link cur">🎮 Kids</a></li>
+      <li><a href="/kids-academy" class="kids-link cur"><i class="fa-solid fa-gamepad nw-ico" aria-hidden="true"></i> Kids</a></li>
     </ul>
     <div class="nav-spacer"></div>
     {{#if isAuthenticated}}
@@ -268,8 +268,8 @@ button,input{font-family:'Plus Jakarta Sans',sans-serif}
         {{/if}}
       </div>
       <div class="hero-stats">
-        <div><div class="h-stat-val">{{totalCourses}}</div><div class="h-stat-lbl">Courses</div></div>
-        <div><div class="h-stat-val">{{freeCourses}}</div><div class="h-stat-lbl">Free</div></div>
+        {{#if totalCourses}}<div><div class="h-stat-val">{{totalCourses}}</div><div class="h-stat-lbl">Courses</div></div>{{/if}}
+        {{#if freeCourses}}<div><div class="h-stat-val">{{freeCourses}}</div><div class="h-stat-lbl">Free</div></div>{{/if}}
         <div><div class="h-stat-val">Ages 6–17</div><div class="h-stat-lbl">For kids</div></div>
       </div>
     </div>
@@ -291,7 +291,7 @@ button,input{font-family:'Plus Jakarta Sans',sans-serif}
       <div class="course-card">
         <div class="cc-thumb">
           {{#if image_url}}<img src="{{image_url}}" alt="{{title}}" loading="lazy"/>
-          {{else}}<div class="cc-ph">🎮</div>{{/if}}
+          {{else}}<div class="cc-ph"><i class="fa-solid fa-gamepad nw-ico" aria-hidden="true"></i></div>{{/if}}
           {{#if isFree}}<span class="cc-badge free">Free</span>
           {{else}}<span class="cc-badge paid">{{priceLabel}}</span>{{/if}}
         </div>
@@ -304,7 +304,7 @@ button,input{font-family:'Plus Jakarta Sans',sans-serif}
             {{level}}
           </div>
           <div class="cc-title">{{title}}</div>
-          <div class="cc-instr"><span class="cc-av">{{firstChar instructor_name}}</span> {{instructor_name}}</div>
+          <div class="cc-instr"><span class="cc-av">{{firstChar instructor_name}}</span> <span class="nw-cap">{{instructor_name}}</span></div>
           <div class="cc-foot">
             {{#if isFree}}<span class="cc-price-free">Free</span>
             {{else}}<span class="cc-price-paid">{{priceLabel}}</span>{{/if}}
@@ -318,7 +318,7 @@ button,input{font-family:'Plus Jakarta Sans',sans-serif}
     </div>
     {{else}}
     <div class="empty-state">
-      <div class="empty-icon">🚀</div>
+      <div class="empty-icon"><i class="fa-solid fa-rocket nw-ico" aria-hidden="true"></i></div>
       <h3>Kids courses coming soon!</h3>
       <p>Our instructors are building exciting coding courses for young learners. Check back soon or browse our full academy.</p>
       <a href="/learn" class="btn-empty"><i class="fas fa-graduation-cap"></i> Browse All Courses</a>
@@ -331,7 +331,7 @@ button,input{font-family:'Plus Jakarta Sans',sans-serif}
 <div class="modal-overlay" id="enrollModal" onclick="handleOverlayClick(event)">
   <div class="modal-box">
     <div class="modal-head">
-      <h3>🚀 Enrol a Child</h3>
+      <h3><i class="fa-solid fa-rocket nw-ico" aria-hidden="true"></i> Enrol a Child</h3>
       <button class="modal-x" onclick="closeEnroll()" aria-label="Close"><i class="fas fa-times"></i></button>
     </div>
     <div class="modal-course-badge" id="modalCourseTitle"></div>

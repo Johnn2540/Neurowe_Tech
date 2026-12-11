@@ -264,7 +264,7 @@ button{font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer}
 
     <!-- COURSE COMPLETE BANNER -->
     <div class="course-complete-banner" id="completeBanner" {{#if (eq progress 100)}}style="display:flex"{{/if}}>
-      <div class="ccb-ico">🏆</div>
+      <div class="ccb-ico"><i class="fa-solid fa-trophy nw-ico" aria-hidden="true"></i></div>
       <div class="ccb-text">
         <h3>Course Complete!</h3>
         <p>{{childName}} has finished every lesson in <strong>{{courseTitle}}</strong>. Amazing work!</p>
@@ -439,7 +439,7 @@ function markComplete() {
       btn.className = 'complete-btn done';
       btn.innerHTML = '<i class="fas fa-check-circle"></i> Completed';
       btn.disabled  = false;
-      toast('Lesson complete! 🎉');
+      toast('Lesson complete!');
 
       /* Update sidebar item */
       var el = allLessonItems().find(function(o) { return parseInt(o.dataset.lessonId) === CURRENT_ID; });

@@ -233,7 +233,7 @@ button{font-family:'Plus Jakarta Sans',sans-serif}
     <ul class="nav-links">
       <li><a href="/">Home</a></li>
       <li><a href="/learn">Academy</a></li>
-      <li><a href="/kids-academy" class="kids-link cur">🎮 Kids</a></li>
+      <li><a href="/kids-academy" class="kids-link cur"><i class="fa-solid fa-gamepad nw-ico" aria-hidden="true"></i> Kids</a></li>
     </ul>
     <div class="nav-spacer"></div>
     {{#if isAuthenticated}}
@@ -263,7 +263,7 @@ button{font-family:'Plus Jakarta Sans',sans-serif}
       <div class="ch-stats">
         <div class="chs-item"><i class="fas fa-cubes"></i><span>{{modules.length}} modules</span></div>
         <div class="chs-item"><i class="fas fa-play-circle"></i><span>{{totalLessons}} lessons</span></div>
-        <div class="chs-item"><i class="fas fa-user-tie"></i><span>{{course.instructor_name}}</span></div>
+        <div class="chs-item"><i class="fas fa-user-tie"></i><span><span class="nw-cap">{{course.instructor_name}}</span></span></div>
         <div class="chs-item"><i class="fas fa-users"></i><span>{{course.total_enrolled}} enrolled</span></div>
       </div>
     </div>
@@ -315,7 +315,7 @@ button{font-family:'Plus Jakarta Sans',sans-serif}
       <div class="enroll-card">
         <div class="ec-thumb">
           {{#if course.image_url}}<img src="{{course.image_url}}" alt="{{course.title}}"/>
-          {{else}}<div class="ec-ph">🎮</div>{{/if}}
+          {{else}}<div class="ec-ph"><i class="fa-solid fa-gamepad nw-ico" aria-hidden="true"></i></div>{{/if}}
         </div>
         <div class="ec-body">
           {{#if course.isFree}}
@@ -338,7 +338,7 @@ button{font-family:'Plus Jakarta Sans',sans-serif}
 
           <ul class="ec-info-list">
             <li><i class="fas fa-cubes"></i> {{modules.length}} modules, {{totalLessons}} lessons</li>
-            <li><i class="fas fa-user-tie"></i> Instructor: {{course.instructor_name}}</li>
+            <li><i class="fas fa-user-tie"></i> Instructor: <span class="nw-cap">{{course.instructor_name}}</span></li>
             <li><i class="fas fa-layer-group"></i> Level: {{course.level}}</li>
             {{#if course.total_duration}}<li><i class="fas fa-clock"></i> {{course.total_duration}}</li>{{/if}}
             <li><i class="fas fa-users"></i> {{course.total_enrolled}} enrolled</li>

@@ -1,0 +1,88 @@
+/* ux.css — site-wide UI/UX polish, injected on every HTML page (see app.js).
+   Loaded after page styles, so it wins on equal specificity. Keep it small and
+   targeted: calm floating layer, consistent icons, responsive grids, focus states. */
+
+/* ── 1. Floating layer: one calm entry point per channel, no fake alerts ───── */
+#wa-tooltip,
+.nw-teaser,
+.nw-notif,
+.nw-label,
+.nw-badge,
+.wa-badge,
+.wa-ring-1,
+.wa-ring-2,
+#soc-sidebar { display: none !important; }
+
+/* WhatsApp: compact round button everywhere (the pill text crowded the hero). */
+#wa-float .wa-text-wrap { display: none !important; }
+#wa-float .wa-pill {
+  padding: 0 !important; width: 54px; height: 54px;
+  border-radius: 50% !important; justify-content: center; gap: 0 !important;
+}
+#wa-float .wa-icon-circle { margin: 0 !important; }
+
+/* Cookie notice sits above the floating buttons while it is open. */
+#cookie-bar, #cookie-banner, .cookie-bar { z-index: 10010 !important; }
+
+/* ── 2. Icons that replaced emoji ──────────────────────────────────────────── */
+.nw-ico { line-height: 1; vertical-align: -0.05em; }
+:is(p, span, strong, li, a, h4, h5, div) > .nw-ico:first-child:not(:only-child) { margin-right: .15em; }
+
+/* ── 3. Grids that left empty columns ──────────────────────────────────────── */
+@media (min-width: 1200px) {
+  .services-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 600px) {
+  .course-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 380px)) !important;
+    justify-content: center;
+  }
+}
+
+/* ── 4. Course card data hygiene ───────────────────────────────────────────── */
+.nw-cap { text-transform: capitalize; }
+
+/* ── 5. Hero actions: full-width, single-line buttons on phones ────────────── */
+@media (max-width: 480px) {
+  .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+  .hero-actions > a, .hero-actions > button { width: 100%; justify-content: center; white-space: nowrap; }
+}
+
+/* ── 6. Accessibility & feel ───────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+a, button, [role="button"], input[type="submit"] { -webkit-tap-highlight-color: transparent; }
+img { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ── 7. Project screenshots: show the top of the shot (headlines), not the middle */
+.pf-thumb img, .pf-img, .portfolio-card img, .project-card img { object-position: center top; }
+
+/* WhatsApp float variants used on other pages (.wa-text / .wa-arr / .wa-ring) */
+#wa-float .wa-text, #wa-float .wa-arr, #wa-float .wa-ring { display: none !important; }
+
+/* ── 8. Calm motion: no custom cursors, no endless pulsing rings ───────────── */
+#cursor-dot, #cursor-ring, .cursor-dot, .cursor-ring { display: none !important; }
+.nw-ring3, #wa-float .wa-ripple, #wa-float .wa-dot-pulse { display: none !important; }
+.nw-btn::before, .nw-btn::after { animation: none !important; opacity: 0 !important; }
+#wa-float .wa-arrow-icon, #wa-float .wa-tip { display: none !important; }
+@media (pointer: fine) {
+  body { cursor: auto !important; }
+  a, button, [role="button"], label, summary, select { cursor: pointer !important; }
+  input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="button"] { cursor: pointer !important; }
+  input:not([type]), input[type="text"], input[type="email"], input[type="tel"], input[type="search"], input[type="password"], input[type="number"], textarea { cursor: text !important; }
+}
+
+/* ── 9. Academy hero stats: even 2×2 grid on phones instead of a 3+1 wrap ──── */
+@media (max-width: 480px) {
+  .hero-stats-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── 10. While the cookie notice is open, lift the floating buttons above it ── */
+body:has(#cookie-bar.show) .nw-wrap { bottom: 84px !important; transition: bottom .25s ease; }
+body:has(#cookie-bar.show) #wa-float { bottom: 150px !important; }
+@media (max-width: 600px) {
+  body:has(#cookie-bar.show) .nw-wrap { bottom: 104px !important; }
+  body:has(#cookie-bar.show) #wa-float { bottom: 104px !important; }
+}

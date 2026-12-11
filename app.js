@@ -93,6 +93,7 @@ const TYPE_HEAD = [
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400;1,500&display=swap">',
     '<link rel="stylesheet" id="nw-typography" href="/css/typography.css?v=2">',
+    '<link rel="stylesheet" id="nw-ux" href="/css/ux.css?v=1">',
 ].join('\n    ');
 
 // Image safety net: any <img> without its own onerror handler that fails to load

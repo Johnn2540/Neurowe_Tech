@@ -666,7 +666,7 @@ button,input,select,textarea{font-family:'DM Sans',sans-serif}
 
 <!-- ── KEYBOARD SHORTCUT TOOLTIP ── -->
 <div id="kb-tip" aria-hidden="true">
-  <strong style="display:block;color:var(--c-text);margin-bottom:4px">⌨️ Shortcuts</strong>
+  <strong style="display:block;color:var(--c-text);margin-bottom:4px"><i class="fa-solid fa-keyboard nw-ico" aria-hidden="true"></i> Shortcuts</strong>
   <kbd>→</kbd> Next lesson &nbsp;&nbsp; <kbd>←</kbd> Previous<br>
   <kbd>C</kbd> Mark complete &nbsp;&nbsp; <kbd>N</kbd> Notes<br>
   <kbd>?</kbd> Toggle this tip
@@ -911,7 +911,7 @@ button,input,select,textarea{font-family:'DM Sans',sans-serif}
       <div class="tab-pane" id="tab-certificate">
         {{#if (eq progress 100)}}
         <div class="cert-box">
-          <span class="cert-trophy">🏆</span>
+          <span class="cert-trophy"><i class="fa-solid fa-trophy nw-ico" aria-hidden="true"></i></span>
           <h3>Congratulations, {{userName}}!</h3>
           <p>You've successfully completed <strong>{{courseTitle}}</strong>. Your certificate is ready.</p>
           <a href="/api/certificate/{{courseId}}" target="_blank" class="btn-cert-dl">
@@ -920,7 +920,7 @@ button,input,select,textarea{font-family:'DM Sans',sans-serif}
         </div>
         {{else}}
         <div class="cert-box">
-          <span class="cert-trophy">🎯</span>
+          <span class="cert-trophy"><i class="fa-solid fa-bullseye nw-ico" aria-hidden="true"></i></span>
           <h3>Certificate in Progress</h3>
           <p>Complete all {{totalLessons}} lessons to unlock your certificate. You're <strong>{{progress}}%</strong> there!</p>
           <div class="cert-progress-wrap">
@@ -1268,7 +1268,7 @@ el('markCompleteBtn') && el('markCompleteBtn').addEventListener('click', async f
       updateAllProgress(STATE.progress, STATE.completedLessons, STATE.totalLessons);
 
       updateMarkBtn(true);
-      showToast('Lesson marked complete! 🎉');
+      showToast('Lesson marked complete!');
 
       /* ── celebrate if course finished ── */
       if(STATE.progress >= 100){
@@ -1429,7 +1429,7 @@ function updateCertTab(ready){
   if(!ready || !pane) return;
   pane.innerHTML =
     '<div class="cert-box">'
-    + '<span class="cert-trophy">🏆</span>'
+    + '<span class="cert-trophy"><i class="fa-solid fa-trophy nw-ico" aria-hidden="true"></i></span>'
     + '<h3>Congratulations!</h3>'
     + '<p>You\'ve completed this course. Your certificate is ready.</p>'
     + '<a href="/api/certificate/' + STATE.courseId + '" target="_blank" class="btn-cert-dl">'
@@ -1459,7 +1459,7 @@ function fireCelebration(){
       }, i * 22);
     })(i);
   }
-  showToast('🎉 Course complete! Your certificate is ready.');
+  showToast('Course complete! Your certificate is ready.');
 }
 
 /* ══════════════════════════════════════════════════════════════
